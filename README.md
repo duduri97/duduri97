@@ -10,11 +10,13 @@
 
 ## 기술 스택
 
-- **백엔드** — Java, Spring Boot, MyBatis, REST API
+- **백엔드** — Java, Spring Boot, MyBatis, JPA, REST API
 - **데이터** — PostgreSQL/PostGIS, Oracle, GeoServer
-- **지도·웹** — OpenLayers, CesiumJS, Three.js, React, JavaScript
+- **지도·웹** — OpenLayers, CesiumJS, Three.js, React, TypeScript, JavaScript
 
-## 공개 작업과 기술 글
+## 대표 공개 프로젝트 & 기술 글
 
-- [콕콕](https://github.com/duduri97/kok-kok) — TypeScript 기반 공개 프로젝트
+- [spatial-openapi-sdk](https://github.com/duduri97/spatial-openapi-sdk) — Spring Boot 공간정보 OpenAPI(API 키/Quota·좌표변환 `EPSG:4326/3857/5179`·GeoJSON/반경검색·일별 롤업 메트릭) + OpenLayers JS 지도 SDK 데모
+- [sql-tuning-lab](https://github.com/duduri97/sql-tuning-lab) — 대용량 이력 조회 SQL 튜닝(복합 인덱스·Sargable 범위 조건 `EXPLAIN` 비교) 및 낙관적·비관적 락 동시성 제어 벤치마크
+- [realtime-3d-twin](https://github.com/duduri97/realtime-3d-twin) — Three.js `InstancedMesh` 기반 대규모 3D 디지털 트윈 렌더링 최적화 & 실시간 센서 알람 뷰어
 - [기술 블로그](https://dudurian.tistory.com/)
