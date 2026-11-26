@@ -12,8 +12,8 @@
 
 각 레포지토리는 **단독 실행·검증**이 가능하며, 함께 실행하면 **공간좌표 OpenAPI(`:8080`) + 대용량 알람 이력·동시성 엔진(`:8081`) + 3D 실시간 관제 뷰어(`:5173`)**가 유기적으로 연동됩니다.
 
-- **[realtime-3d-twin](https://github.com/duduri97/realtime-3d-twin)** · **[Live Demo](https://duduri97.github.io/realtime-3d-twin/)** — Three.js `InstancedMesh` 3D 디지털 트윈 & Dual-Mode 통합 관제 뷰어
-- **[spatial-openapi-sdk](https://github.com/duduri97/spatial-openapi-sdk)** — Spring Boot 공간정보 OpenAPI(API 키/Quota · `EPSG:5179` 변환 · GeoJSON/반경검색 · 롤업 메트릭) + OpenLayers JS SDK
+- **[realtime-3d-twin](https://github.com/duduri97/realtime-3d-twin)** · **[Live Demo](https://duduri97.github.io/realtime-3d-twin/)** — OpenLayers 2D 이미지 지도(GeoServer WMS · 거리측정 · 레이어 제어) + Three.js `InstancedMesh` 3D 디지털 트윈 분할 연동 뷰어
+- **[spatial-openapi-sdk](https://github.com/duduri97/spatial-openapi-sdk)** — Spring Boot 공간정보 OpenAPI(API 키/Quota · `EPSG:5179` 변환 · OGC WMS 이미지 엔드포인트 · GeoServer 자동 발행) + JS SDK
 - **[sql-tuning-lab](https://github.com/duduri97/sql-tuning-lab)** — 대용량 이력 조회 SQL 튜닝(`EXPLAIN` 비교) 및 비관적·낙관적 락 동시 알람 ACK 벤치마크
 - **[기술 블로그](https://dudurian.tistory.com/)**
 
