@@ -15,7 +15,7 @@
 - **[realtime-3d-twin](https://github.com/duduri97/realtime-3d-twin)** · **[Live Demo](https://duduri97.github.io/realtime-3d-twin/)** — OpenLayers 2D 이미지 지도(GeoServer WMS · 거리측정 · 레이어 제어) + Three.js `InstancedMesh` 3D 디지털 트윈 분할 연동 뷰어
 - **[spatial-openapi-sdk](https://github.com/duduri97/spatial-openapi-sdk)** — Spring Boot 공간정보 OpenAPI(API 키/Quota · `EPSG:5179` 변환 · OGC WMS 이미지 엔드포인트 · GeoServer 자동 발행) + JS SDK
 - **[sql-tuning-lab](https://github.com/duduri97/sql-tuning-lab)** — 대용량 이력 조회 SQL 튜닝(`EXPLAIN` 비교) 및 비관적·낙관적 락 동시 알람 ACK 벤치마크
-- **[기술 블로그](https://dudurian.tistory.com/)**
+- **[기술 블로그](https://dudurian.tistory.com/)** — 대표 글: [공간정보 OpenAPI · 대용량 SQL 튜닝 · 2D/3D 디지털 트윈을 하나의 Dual-Mode 아키텍처로 엮기](https://dudurian.tistory.com/192)
 
 ## 기술 스택
 
