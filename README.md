@@ -12,10 +12,12 @@
 
 각 레포지토리는 **단독 실행·검증**이 가능하며, 함께 실행하면 **공간좌표 OpenAPI(`:8080`) + 대용량 알람 이력·동시성 엔진(`:8081`) + 3D 실시간 관제 뷰어(`:5173`)**가 유기적으로 연동됩니다.
 
-- **[realtime-3d-twin](https://github.com/duduri97/realtime-3d-twin)** · **[Live Demo](https://duduri97.github.io/realtime-3d-twin/)** — OpenLayers 2D 이미지 지도(GeoServer WMS · 거리측정 · 레이어 제어) + Three.js `InstancedMesh` 3D 디지털 트윈 분할 연동 뷰어
-- **[spatial-openapi-sdk](https://github.com/duduri97/spatial-openapi-sdk)** — Spring Boot 공간정보 OpenAPI(API 키/Quota · `EPSG:5179` 변환 · OGC WMS 이미지 엔드포인트 · GeoServer 자동 발행) + JS SDK
-- **[sql-tuning-lab](https://github.com/duduri97/sql-tuning-lab)** — 대용량 이력 조회 SQL 튜닝(`EXPLAIN` 비교) 및 비관적·낙관적 락 동시 알람 ACK 벤치마크
-- **[기술 블로그](https://dudurian.tistory.com/)** — 대표 글: [공간정보 OpenAPI · 대용량 SQL 튜닝 · 2D/3D 디지털 트윈을 하나의 Dual-Mode 아키텍처로 엮기](https://dudurian.tistory.com/192)
+- **[realtime-3d-twin](https://github.com/duduri97/realtime-3d-twin)** · **[Live Demo](https://duduri97.github.io/realtime-3d-twin/)** — OpenLayers 2D WMS 지도 + Three.js `InstancedMesh` 3D 디지털 트윈 + **3탭 활동·보안 로그 모니터링 콘솔**
+- **[spatial-openapi-sdk](https://github.com/duduri97/spatial-openapi-sdk)** — Spring Boot 공간정보 OpenAPI(`EPSG:5179` 변환 · OGC WMS · `X-Request-Id` 상관관계 추적 · 차단 경로 카탈로그 & PII 마스킹) + JS SDK
+- **[sql-tuning-lab](https://github.com/duduri97/sql-tuning-lab)** — 대용량 이력 SQL 튜닝(`EXPLAIN` 비교), **단일 트랜잭션 75% 상세 로그 프루닝 아카이버**, 비관적·낙관적 락 벤치마크
+- **[기술 블로그](https://dudurian.tistory.com/)**
+  - [활동 로그 상세 행을 75% 줄이면서 포렌식과 통계를 모두 지키는 모니터링 설계기](https://dudurian.tistory.com/193)
+  - [공간정보 OpenAPI · 대용량 SQL 튜닝 · 2D/3D 디지털 트윈을 하나의 Dual-Mode 아키텍처로 엮기](https://dudurian.tistory.com/192)
 
 ## 기술 스택
 
