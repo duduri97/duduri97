@@ -53,6 +53,7 @@
 
 ## ✍️ 기술 블로그 ([dudurian.tistory.com](https://dudurian.tistory.com/))
 
+- [WMS Singleflight 캐시 스탬피드 방어부터 PostgreSQL 16 파티션 프루닝, 평행 굴착 복도 버퍼까지 (4-Repo v1.6.0 고도화)](https://dudurian.tistory.com/198)
 - [지하시설물 2D·3D 단면 분석과 무누락 Hot·Cold 결합 v1.5: EPSG:5186 이격 경보 · Watermark Combiner · Advisory Lock](https://dudurian.tistory.com/197)
 - [공간데이터 위상 보정과 게이트웨이 캐시 동기화 v1.4: PostGIS ST_MakeValid · EPSG:5186 면적 왜곡 · Outbox 보상 · WMS ETag](https://dudurian.tistory.com/196)
 - [공간정보 게이트웨이와 3D 디지털 트윈 v1.3: SHA-256 상수시간 인증 · OGC API Features · 풀러 격리수준 · RTC 정밀도](https://dudurian.tistory.com/195)
