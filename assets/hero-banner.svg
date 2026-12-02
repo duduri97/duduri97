@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="김기남 duduri97 — Geospatial & Enterprise Backend Engineer">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050a14"/>
+      <stop offset="55%" stop-color="#0b1528"/>
+      <stop offset="100%" stop-color="#071222"/>
+    </linearGradient>
+    <radialGradient id="glowCyan" cx="18%" cy="15%" r="48%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowEmerald" cx="85%" cy="85%" r="45%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="65%" stop-color="#bae6fd"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#1e293b" stroke-width="0.7" stroke-opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="280" rx="18" fill="url(#bg)"/>
+  <rect width="1200" height="280" rx="18" fill="url(#grid)"/>
+  <rect width="1200" height="280" rx="18" fill="url(#glowCyan)"/>
+  <rect width="1200" height="280" rx="18" fill="url(#glowEmerald)"/>
+  <rect x="1" y="1" width="1198" height="278" rx="17" fill="none" stroke="#38bdf8" stroke-opacity="0.24" stroke-width="1.5"/>
+
+  <!-- Subtle right-side geometric 3D twin & subsurface wireframe motif -->
+  <g transform="translate(860, 32)" opacity="0.9">
+    <polygon points="150,24 275,78 150,132 25,78" fill="#0ea5e9" fill-opacity="0.08" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.3"/>
+    <polygon points="150,74 275,128 150,182 25,128" fill="#10b981" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <line x1="58" y1="95" x2="242" y2="112" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+    <line x1="64" y1="115" x2="236" y2="132" stroke="#fb7185" stroke-width="2.6" stroke-dasharray="6 4" stroke-linecap="round"/>
+    <line x1="92" y1="142" x2="220" y2="96" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="152" cy="104" r="6" fill="#ef4444" stroke="#050a14" stroke-width="2"/>
+    <circle cx="152" cy="104" r="12" fill="none" stroke="#fb7185" stroke-opacity="0.65" stroke-width="1.4"/>
+    <rect x="74" y="196" width="152" height="26" rx="13" fill="#0c1426" stroke="#38bdf8" stroke-opacity="0.45"/>
+    <text x="150" y="213" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em">4-REPO ECOSYSTEM v1.6</text>
+  </g>
+
+  <!-- Eyebrow pill -->
+  <rect x="46" y="38" width="298" height="26" rx="13" fill="#0ea5e9" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.4"/>
+  <circle cx="62" cy="51" r="4" fill="#34d399"/>
+  <text x="74" y="55" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="0.04em">GEOSPATIAL · 3D TWIN · BACKEND ENGINEER</text>
+
+  <!-- Main Heading -->
+  <text x="46" y="114" fill="url(#titleGrad)" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, sans-serif" font-size="40" font-weight="800" letter-spacing="-0.02em">김기남 · duduri97</text>
+
+  <!-- Subtitle -->
+  <text x="46" y="148" fill="#cbd5e1" font-family="Segoe UI, -apple-system, sans-serif" font-size="16.5" font-weight="500">대규모 공간정보(GIS) OpenAPI · PostgreSQL/PostGIS 튜닝 · 2D/3D 디지털 트윈 풀스택 엔지니어</text>
+  <text x="46" y="172" fill="#94a3b8" font-family="Segoe UI, -apple-system, sans-serif" font-size="13.5">운영 장애(캐시 스탬피드 · DB 파티션 회수 · 좌표 왜곡 · 평행굴착 사각지대)를 코드와 라이브 데모로 증명합니다.</text>
+
+  <!-- Quantified Metric Chips -->
+  <g transform="translate(46, 204)" font-family="Segoe UI, -apple-system, sans-serif">
+    <rect x="0" y="0" width="186" height="42" rx="10" fill="#0c1528" stroke="#38bdf8" stroke-opacity="0.32"/>
+    <text x="14" y="17" fill="#94a3b8" font-size="10.5" font-weight="600">WMS SINGLEFLIGHT</text>
+    <text x="14" y="34" fill="#38bdf8" font-size="13.5" font-weight="700">24 Miss → 1 Render</text>
+
+    <rect x="198" y="0" width="192" height="42" rx="10" fill="#0c1528" stroke="#34d399" stroke-opacity="0.32"/>
+    <text x="212" y="17" fill="#94a3b8" font-size="10.5" font-weight="600">PG16 PARTITIONING</text>
+    <text x="212" y="34" fill="#34d399" font-size="13.5" font-weight="700">O(1) DETACH · 75% Prune</text>
+
+    <rect x="402" y="0" width="186" height="42" rx="10" fill="#0c1528" stroke="#fbbf24" stroke-opacity="0.32"/>
+    <text x="416" y="17" fill="#94a3b8" font-size="10.5" font-weight="600">3D INSTANCED TWIN</text>
+    <text x="416" y="34" fill="#fbbf24" font-size="13.5" font-weight="700">2,500 Nodes · 1 Draw Call</text>
+
+    <rect x="600" y="0" width="194" height="42" rx="10" fill="#0c1528" stroke="#fb7185" stroke-opacity="0.32"/>
+    <text x="614" y="17" fill="#94a3b8" font-size="10.5" font-weight="600">EPSG:5186 · RTC PRECISION</text>
+    <text x="614" y="34" fill="#fb7185" font-size="13.5" font-weight="700">456mm → 0.008mm</text>
+  </g>
+</svg>

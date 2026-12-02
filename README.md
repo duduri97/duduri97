@@ -1,27 +1,57 @@
-# 김기남 · duduri97
+<div align="center">
+  <img src="./assets/hero-banner.svg" alt="김기남 duduri97 — Geospatial & Enterprise Backend Engineer" width="100%" />
+  <br /><br />
+  <a href="https://duduri97.github.io/realtime-3d-twin/#preset=subsurface">
+    <img src="https://img.shields.io/badge/▶_Live_3D_Twin_Demo-EPSG:5186_Subsurface-0ea5e9?style=for-the-badge" alt="Live 3D Twin Demo" />
+  </a>
+  <a href="https://duduri97.github.io/realtime-3d-twin/#preset=parallel">
+    <img src="https://img.shields.io/badge/▶_Parallel_Trench_Demo-denom==0_Buffer-f43f5e?style=for-the-badge" alt="Parallel Trench Demo" />
+  </a>
+  <a href="https://duduri97.github.io/spatial-data-qa/">
+    <img src="https://img.shields.io/badge/▶_PostGIS_QA_Console-ST__MakeValid_Demo-10b981?style=for-the-badge" alt="PostGIS QA Console" />
+  </a>
+  <a href="https://dudurian.tistory.com/">
+    <img src="https://img.shields.io/badge/Tech_Blog-dudurian.tistory.com-f59e0b?style=for-the-badge" alt="Tech Blog" />
+  </a>
+</div>
 
-공간정보 플랫폼과 OpenAPI를 개발하는 Java/Spring 풀스택 개발자입니다. 2D·3D 지도부터 공간데이터 품질검수·API 게이트웨이·대용량 DB 튜닝·실시간 관제 도구까지 개발해 왔습니다.
+<br />
 
-## 주요 개발 경험
+## 🎯 10초 라이브 체험 (설치 없이 브라우저에서 즉시 확인)
 
-- **공간정보 플랫폼 & 표준 게이트웨이** — `SHA-256` 상수시간 API 키 인증·Token Bucket 유량 제어, **OGC API - Features(`Content-Crs`) · OpenAPI 3.0**, `EPSG:5186` **지하 매설관로 단면·이격 경보 API**, 리비전 연동 **WMS `ETag`(`304`)·`stale-if-error` 캐시**, PostGIS **`ST_MakeValid` 자동 보정 · 차수별 오류 증감(`Round Delta`)** 및 `afterCommit` 아웃박스 보상 파이프라인 개발
-- **엔터프라이즈 백엔드 & DB 안정성** — H2·**PostgreSQL 16** 교차 실행 계획(`EXPLAIN`) 검증과 `(sent_at, id)` Keyset 커서/공간 인덱스 튜닝, 세대 워터마크 기반 **Hot+Cold 무누락 결합기(`Watermark Combiner`)**, **PostgreSQL `pg_try_advisory_xact_lock` 분산 배치 락**, 풀러 격리수준 오염 방어 및 75% 로그 프루닝 경량화
-- **2D·3D 디지털 트윈** — **2D 절단선(A→B) → 지하 매설관로 SVG 종단면도(`section2D`) & 3D 지하 파이프 뷰(`section3D`)**, Three.js `InstancedMesh` 1-Draw-Call 최적화, **2D 다각형·반경 드로잉 → 3D 공간 필터링**, **RTC 로컬 원점(`lx, ly, lz`) 부동소수점 떨림 방지**, OpenLayers 양방향 연동 및 `Vitest` 자동 검증
+> 채용 담당자·기술 면접관께서 **클릭 한 번으로 핵심 엔지니어링 구현을 바로 체험**하실 수 있도록 원클릭 URL 딥링크를 제공합니다.
 
-## 대표 포트폴리오 (4-Repo 연동 아키텍처 · `v1.5.0`)
+| 시나리오 | 핵심 엔지니어링 포인트 | 바로 체험 |
+| :--- | :--- | :---: |
+| **① 사선 지하관로 단면 (A→B)** | 한국 중부원점(`EPSG:5186`) 실거리 투영(`+26.1%` 왜곡 보정) · 6종 매설관로 SVG 종단면도 & 3D 지하 투시 | [**▶ 열기**](https://duduri97.github.io/realtime-3d-twin/#preset=subsurface) |
+| **② 평행 근접굴착 (`denom == 0`)** | 1D 선분 교차 사각지대를 **트렌치 반폭 버퍼(`±1.1m`)**와 2D/3D 복도 볼륨으로 탐지 (`광통신관 침범`) | [**▶ 열기**](https://duduri97.github.io/realtime-3d-twin/#preset=parallel) |
+| **③ 2D → 3D 실시간 공간필터** | OpenLayers 다각형·반경 드로잉 → `InstancedMesh` 1-Draw-Call 유지 부분 하이라이트 & RTC 정밀도 비교 | [**▶ 열기**](https://duduri97.github.io/realtime-3d-twin/#preset=filter) |
+| **④ PostGIS 위상 검수 & 자동 보정** | 자기교차(`ST_IsValidDetail`) 검출 · **`ST_MakeValid` 원클릭 보정 시뮬레이션** · `EPSG:5186` vs `3857` `+59.1%` 면적 보정 | [**▶ 열기**](https://duduri97.github.io/spatial-data-qa/) |
 
-각 레포지토리는 **단독 실행·검증**이 가능하며, 함께 실행하면 **공간데이터 위상 검수(`:8082`) → 공간정보 OpenAPI·OGC 게이트웨이(`:8080`) → 대용량 이력·격리수준 엔진(`:8081`) → 2D·3D 실시간 관제 뷰어(`:5173`)**가 유기적으로 연동됩니다.
+---
 
-| 2D WMS · 3D 디지털 트윈 ([Live Demo](https://duduri97.github.io/realtime-3d-twin/)) | PostGIS 위상 검수 · 배포 콘솔 ([Live Demo](https://duduri97.github.io/spatial-data-qa/)) |
+## 🖥️ 라이브 프리뷰 갤러리 (`v1.6.0`)
+
+| 2D WMS · 3D 지하관로 단면 & 트렌치 볼륨 ([Live Demo](https://duduri97.github.io/realtime-3d-twin/#preset=subsurface)) | PostGIS 위상 검수 · `ST_MakeValid` 자동 보정 ([Live Demo](https://duduri97.github.io/spatial-data-qa/)) |
 | :---: | :---: |
-| [![realtime-3d-twin preview](./assets/preview-twin.png)](https://duduri97.github.io/realtime-3d-twin/) | [![spatial-data-qa preview](./assets/preview-qa.png)](https://duduri97.github.io/spatial-data-qa/) |
+| [![realtime-3d-twin subsurface preview](./assets/preview-twin.png)](https://duduri97.github.io/realtime-3d-twin/#preset=subsurface) | [![spatial-data-qa preview](./assets/preview-qa.png)](https://duduri97.github.io/spatial-data-qa/) |
 
-- **[realtime-3d-twin](https://github.com/duduri97/realtime-3d-twin)** · **[Live Demo](https://duduri97.github.io/realtime-3d-twin/)** — 2D 절단선→지하 매설관로 SVG 종단면도·3D 지하 관로 뷰·굴착 안전이격(`<0.8m`) 경보, 2D 다각형→3D 공간필터, RTC(`lx, ly, lz`) 정밀도 비교, `InstancedMesh` 및 `Vitest` 자동 검증 (`v1.5.0`)
-- **[spatial-openapi-sdk](https://github.com/duduri97/spatial-openapi-sdk)** — `SHA-256` 상수시간 인증, OGC API - Features Part 1·2, `EPSG:5186` 지하 단면 API(`+26.2%` 길이 왜곡 차단), 리비전 연동 WMS `ETag`(`304`)·`stale-if-error` 장애 격리, 청크 스트리밍 Export + PostgreSQL 16 CI (`v1.5.0`)
-- **[spatial-data-qa](https://github.com/duduri97/spatial-data-qa)** · **[Live Demo](https://duduri97.github.io/spatial-data-qa/)** — PostGIS `ST_IsValidDetail`·`ST_Overlaps` 검출, `ST_MakeValid` 보정 · `EPSG:5186` vs `3857` 면적 왜곡(`+59.1%`) 검증, 차수별 오류 증감(`Round Delta`), 낙관적 리비전(`409`) 및 `afterCommit` 아웃박스 (`v1.5.0`)
-- **[sql-tuning-lab](https://github.com/duduri97/sql-tuning-lab)** — 세대 워터마크 기반 Hot+Cold 무누락 결합기, PostgreSQL `pg_try_advisory_xact_lock` 분산 배치 락, `(sent_at, id)` Row-Value Keyset 커서, 2단계 BBox 공간 인덱스, 풀러 격리수준 방어 및 75% 로그 프루닝 (`v1.5.0`)
+---
 
-## 기술 블로그 ([dudurian.tistory.com](https://dudurian.tistory.com/))
+## 🏗️ 4-Repo 연동 아키텍처 & 정량 검증 성과 (`v1.6.0`)
+
+모든 레포지토리는 **단독 실행·자동화 테스트(CI)**가 가능하며, 루트 `docker-compose.ecosystem.yml` 하나로 **PostGIS 16 + 백엔드 3종 + 프론트엔드 2종** 전체 생태계를 연동 기동할 수 있습니다.
+
+| 레포지토리 | 역할 & 핵심 구현 (`v1.6.0`) | 정량 · 자동화 검증 성과 | 바로가기 |
+| :--- | :--- | :--- | :---: |
+| **[spatial-openapi-sdk](https://github.com/duduri97/spatial-openapi-sdk)** | OGC API - Features · WMS 게이트웨이 · `SHA-256` 상수시간 인증 · `Singleflight` 타일 캐시 · `EPSG:5186` 평행 트렌치 복도 API | 동시 미스 **`24건 → 1회 렌더`** (`COALESCED_HIT 23`) · 레이어 단위 무효화 · `19/19` JUnit + PG16 CI | [Code](https://github.com/duduri97/spatial-openapi-sdk) · [v1.6.0](https://github.com/duduri97/spatial-openapi-sdk/releases/tag/v1.6.0) |
+| **[sql-tuning-lab](https://github.com/duduri97/sql-tuning-lab)** | **PostgreSQL 16 `PARTITION BY RANGE` & `DETACH PARTITION`** · Hot/Cold `Watermark Combiner` · `pg_try_advisory_xact_lock` · Keyset 커서 · 75% 로그 프루닝 | `DELETE` 물리회수 **`0%` vs `DETACH` `~25%` 즉시 회수** · 선형화 위반 `0건` · 상세 로그 `75%` 절감 · `9/9` JUnit | [Code](https://github.com/duduri97/sql-tuning-lab) · [v1.6.0](https://github.com/duduri97/sql-tuning-lab/releases/tag/v1.6.0) |
+| **[realtime-3d-twin](https://github.com/duduri97/realtime-3d-twin)** | Three.js `InstancedMesh` 3D 트윈 + OpenLayers 2D WMS · 평행 트렌치 복도 볼륨 · URL 퍼머링크 프리셋 · RTC 로컬 원점 정밀도 비교 | **2,500대 설비 `1 Draw Call` 60fps** · GPU Float32 오차 **`456.3mm → 0.008mm`** · `10/10` Vitest + Pages CI | [Code](https://github.com/duduri97/realtime-3d-twin) · [Live](https://duduri97.github.io/realtime-3d-twin/#preset=subsurface) |
+| **[spatial-data-qa](https://github.com/duduri97/spatial-data-qa)** | PostGIS `ST_IsValidDetail`·`ST_Overlaps` 검수 · **Zero-DOM 스트리밍 DoS 방어** · **`ST_MakeValid` 원클릭 승격** · `afterCommit` Outbox 보상 | 메모리 `O(1)` 좌표폭탄 선차단 · Web Mercator **`+59.1%` 면적 왜곡 보정** · `409 Conflict` 동시 배포 차단 | [Code](https://github.com/duduri97/spatial-data-qa) · [Live](https://duduri97.github.io/spatial-data-qa/) |
+
+---
+
+## ✍️ 기술 블로그 ([dudurian.tistory.com](https://dudurian.tistory.com/))
 
 - [지하시설물 2D·3D 단면 분석과 무누락 Hot·Cold 결합 v1.5: EPSG:5186 이격 경보 · Watermark Combiner · Advisory Lock](https://dudurian.tistory.com/197)
 - [공간데이터 위상 보정과 게이트웨이 캐시 동기화 v1.4: PostGIS ST_MakeValid · EPSG:5186 면적 왜곡 · Outbox 보상 · WMS ETag](https://dudurian.tistory.com/196)
@@ -30,8 +60,17 @@
 - [활동 로그 상세 행을 75% 줄이면서 포렌식과 통계를 모두 지키는 모니터링 설계기](https://dudurian.tistory.com/193)
 - [공간정보 OpenAPI · 대용량 SQL 튜닝 · 2D/3D 디지털 트윈을 하나의 Dual-Mode 아키텍처로 엮기](https://dudurian.tistory.com/192)
 
-## 기술 스택
+---
 
-- **백엔드** — Java 21, Spring Boot, MyBatis, JPA, Flyway, REST API, OGC API / WMS
-- **데이터** — PostgreSQL/PostGIS, Oracle, GeoServer, HikariCP
-- **지도·웹** — OpenLayers, CesiumJS, Three.js, React, TypeScript, Vitest
+## 🛠️ Core Tech Stack
+
+![Java 21](https://img.shields.io/badge/Java_21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot_4-6DB33F?style=flat-square&logo=springboot&logoColor=white)
+![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL_16-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![PostGIS](https://img.shields.io/badge/PostGIS_3.4-008080?style=flat-square)
+![GeoServer](https://img.shields.io/badge/GeoServer_OGC-0284c7?style=flat-square)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white)
+![OpenLayers](https://img.shields.io/badge/OpenLayers-1F6B75?style=flat-square&logo=openlayers&logoColor=white)
+![React 19](https://img.shields.io/badge/React_19-61DAFB?style=flat-square&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker_Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
