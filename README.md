@@ -7,11 +7,14 @@
   <a href="https://duduri97.github.io/realtime-3d-twin/#preset=parallel">
     <img src="https://img.shields.io/badge/▶_Parallel_Trench_Demo-denom==0_Buffer-f43f5e?style=for-the-badge" alt="Parallel Trench Demo" />
   </a>
+  <a href="https://duduri97.github.io/realtime-3d-twin/#preset=replay">
+    <img src="https://img.shields.io/badge/▶_60--Tick_3D_Replay-10k_Web_Worker-f59e0b?style=for-the-badge" alt="60-Tick 3D Replay" />
+  </a>
   <a href="https://duduri97.github.io/spatial-data-qa/">
     <img src="https://img.shields.io/badge/▶_PostGIS_QA_Console-ST__MakeValid_Demo-10b981?style=for-the-badge" alt="PostGIS QA Console" />
   </a>
   <a href="https://dudurian.tistory.com/">
-    <img src="https://img.shields.io/badge/Tech_Blog-dudurian.tistory.com-f59e0b?style=for-the-badge" alt="Tech Blog" />
+    <img src="https://img.shields.io/badge/Tech_Blog-dudurian.tistory.com-6366f1?style=for-the-badge" alt="Tech Blog" />
   </a>
 </div>
 
@@ -26,7 +29,8 @@
 | **① 사선 지하관로 단면 (A→B)** | 한국 중부원점(`EPSG:5186`) 실거리 투영(`+26.1%` 왜곡 보정) · 6종 매설관로 SVG 종단면도 & 3D 지하 투시 | [**▶ 열기**](https://duduri97.github.io/realtime-3d-twin/#preset=subsurface) |
 | **② 평행 근접굴착 (`denom == 0`)** | 1D 선분 교차 사각지대를 **트렌치 반폭 버퍼(`±1.1m`)**와 2D/3D 복도 볼륨으로 탐지 (`광통신관 침범`) | [**▶ 열기**](https://duduri97.github.io/realtime-3d-twin/#preset=parallel) |
 | **③ 2D → 3D 실시간 공간필터** | OpenLayers 다각형·반경 드로잉 → `InstancedMesh` 1-Draw-Call 유지 부분 하이라이트 & RTC 정밀도 비교 | [**▶ 열기**](https://duduri97.github.io/realtime-3d-twin/#preset=filter) |
-| **④ PostGIS 위상 검수 & 자동 보정** | 자기교차(`ST_IsValidDetail`) 검출 · **`ST_MakeValid` 원클릭 보정 시뮬레이션** · `EPSG:5186` vs `3857` `+59.1%` 면적 보정 | [**▶ 열기**](https://duduri97.github.io/spatial-data-qa/) |
+| **④ PostGIS 위상 검수 & 자동 보정** | 자기교차(`ST_IsValidDetail`) 검출 · **`ST_MakeValid` 원클릭 보정** · `EPSG:5186` `+59.1%` 면적 보정 · NDJSON 내보내기 | [**▶ 열기**](https://duduri97.github.io/spatial-data-qa/) |
+| **⑤ 60틱 사고 리플레이 (`v1.7.0`)** | 60틱 열·진동 이상 전파 타임슬라이더 스크러버 · **`10,000대` Web Worker 오프로딩** · OpenLayers MVT 벡터 타일 토글 | [**▶ 열기**](https://duduri97.github.io/realtime-3d-twin/#preset=replay) |
 
 ---
 
@@ -38,21 +42,22 @@
 
 ---
 
-## 🏗️ 4-Repo 연동 아키텍처 & 정량 검증 성과 (`v1.6.0`)
+## 🏗️ 4-Repo 연동 아키텍처 & 정량 검증 성과 (`v1.7.0`)
 
 모든 레포지토리는 **단독 실행·자동화 테스트(CI)**가 가능하며, 루트 `docker-compose.ecosystem.yml` 하나로 **PostGIS 16 + 백엔드 3종 + 프론트엔드 2종** 전체 생태계를 연동 기동할 수 있습니다.
 
-| 레포지토리 | 역할 & 핵심 구현 (`v1.6.0`) | 정량 · 자동화 검증 성과 | 바로가기 |
+| 레포지토리 | 역할 & 핵심 구현 (`v1.7.0`) | 정량 · 자동화 검증 성과 | 바로가기 |
 | :--- | :--- | :--- | :---: |
-| **[spatial-openapi-sdk](https://github.com/duduri97/spatial-openapi-sdk)** | OGC API - Features · WMS 게이트웨이 · `SHA-256` 상수시간 인증 · `Singleflight` 타일 캐시 · `EPSG:5186` 평행 트렌치 복도 API | 동시 미스 **`24건 → 1회 렌더`** (`COALESCED_HIT 23`) · 레이어 단위 무효화 · `19/19` JUnit + PG16 CI | [Code](https://github.com/duduri97/spatial-openapi-sdk) · [v1.6.0](https://github.com/duduri97/spatial-openapi-sdk/releases/tag/v1.6.0) |
-| **[sql-tuning-lab](https://github.com/duduri97/sql-tuning-lab)** | **PostgreSQL 16 `PARTITION BY RANGE` & `DETACH PARTITION`** · Hot/Cold `Watermark Combiner` · `pg_try_advisory_xact_lock` · Keyset 커서 · 75% 로그 프루닝 | `DELETE` 물리회수 **`0%` vs `DETACH` `~25%` 즉시 회수** · 선형화 위반 `0건` · 상세 로그 `75%` 절감 · `9/9` JUnit | [Code](https://github.com/duduri97/sql-tuning-lab) · [v1.6.0](https://github.com/duduri97/sql-tuning-lab/releases/tag/v1.6.0) |
-| **[realtime-3d-twin](https://github.com/duduri97/realtime-3d-twin)** | Three.js `InstancedMesh` 3D 트윈 + OpenLayers 2D WMS · 평행 트렌치 복도 볼륨 · URL 퍼머링크 프리셋 · RTC 로컬 원점 정밀도 비교 | **2,500대 설비 `1 Draw Call` 60fps** · GPU Float32 오차 **`456.3mm → 0.008mm`** · `10/10` Vitest + Pages CI | [Code](https://github.com/duduri97/realtime-3d-twin) · [Live](https://duduri97.github.io/realtime-3d-twin/#preset=subsurface) |
-| **[spatial-data-qa](https://github.com/duduri97/spatial-data-qa)** | PostGIS `ST_IsValidDetail`·`ST_Overlaps` 검수 · **Zero-DOM 스트리밍 DoS 방어** · **`ST_MakeValid` 원클릭 승격** · `afterCommit` Outbox 보상 | 메모리 `O(1)` 좌표폭탄 선차단 · Web Mercator **`+59.1%` 면적 왜곡 보정** · `409 Conflict` 동시 배포 차단 | [Code](https://github.com/duduri97/spatial-data-qa) · [Live](https://duduri97.github.io/spatial-data-qa/) |
+| **[spatial-openapi-sdk](https://github.com/duduri97/spatial-openapi-sdk)** | **MVT v2.1 벡터 타일(`.mvt`)** · 무폴링 **SSE(`Last-Event-ID`)** · **Prometheus** · WMS `Singleflight` · `EPSG:5186` 평행 트렌치 API | MVT 대역폭 **`~90%` 절감** · 동시 미스 **`24→1`** · `22/22` JUnit + PG16 CI | [Code](https://github.com/duduri97/spatial-openapi-sdk) · [v1.7.0](https://github.com/duduri97/spatial-openapi-sdk/releases/tag/v1.7.0) |
+| **[sql-tuning-lab](https://github.com/duduri97/sql-tuning-lab)** | **PostgreSQL 16 `BRIN` vs `B-Tree` 인덱스 랩** · `PARTITION BY RANGE` & `DETACH` · Hot/Cold `Watermark Combiner` · `pg_try_advisory_xact_lock` | **`BRIN` 인덱스 `90~99%` 절감** · `DETACH` `~25%` 즉시 회수 · `10/10` JUnit | [Code](https://github.com/duduri97/sql-tuning-lab) · [v1.7.0](https://github.com/duduri97/sql-tuning-lab/releases/tag/v1.7.0) |
+| **[realtime-3d-twin](https://github.com/duduri97/realtime-3d-twin)** | **60틱 사고 리플레이 스크러버** · **`10,000대` Web Worker** · OpenLayers MVT + Three.js `InstancedMesh` · 평행 트렌치 볼륨 · URL 퍼머링크 | **`10,000대` `1 Draw Call`** · GPU Float32 **`456mm→0.008mm`** · `11/11` Vitest + **Playwright E2E CI** | [Code](https://github.com/duduri97/realtime-3d-twin) · [Live](https://duduri97.github.io/realtime-3d-twin/#preset=replay) |
+| **[spatial-data-qa](https://github.com/duduri97/spatial-data-qa)** | PostGIS `ST_IsValidDetail`·`ST_MakeValid` 원클릭 승격 · Zero-DOM 스트리밍 DoS 방어 · **스트리밍 GeoJSON/NDJSON 내보내기** · Outbox 보상 | 메모리 `O(1)` 좌표폭탄 차단 · **`+59.1%` 면적 보정** · `CWE-113` 안전 스트리밍 Export | [Code](https://github.com/duduri97/spatial-data-qa) · [Live](https://duduri97.github.io/spatial-data-qa/) |
 
 ---
 
 ## ✍️ 기술 블로그 ([dudurian.tistory.com](https://dudurian.tistory.com/))
 
+- [래스터 WMS에서 MVT 벡터 타일(-90% 대역폭)로: SSE Last-Event-ID · PostgreSQL 16 BRIN · 3D 60틱 사고 리플레이 (4-Repo v1.7.0)](https://dudurian.tistory.com/199)
 - [WMS Singleflight 캐시 스탬피드 방어부터 PostgreSQL 16 파티션 프루닝, 평행 굴착 복도 버퍼까지 (4-Repo v1.6.0 고도화)](https://dudurian.tistory.com/198)
 - [지하시설물 2D·3D 단면 분석과 무누락 Hot·Cold 결합 v1.5: EPSG:5186 이격 경보 · Watermark Combiner · Advisory Lock](https://dudurian.tistory.com/197)
 - [공간데이터 위상 보정과 게이트웨이 캐시 동기화 v1.4: PostGIS ST_MakeValid · EPSG:5186 면적 왜곡 · Outbox 보상 · WMS ETag](https://dudurian.tistory.com/196)

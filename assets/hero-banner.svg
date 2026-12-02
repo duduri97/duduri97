@@ -39,7 +39,7 @@
     <circle cx="152" cy="104" r="6" fill="#ef4444" stroke="#050a14" stroke-width="2"/>
     <circle cx="152" cy="104" r="12" fill="none" stroke="#fb7185" stroke-opacity="0.65" stroke-width="1.4"/>
     <rect x="74" y="196" width="152" height="26" rx="13" fill="#0c1426" stroke="#38bdf8" stroke-opacity="0.45"/>
-    <text x="150" y="213" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em">4-REPO ECOSYSTEM v1.6</text>
+    <text x="150" y="213" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em">4-REPO ECOSYSTEM v1.7</text>
   </g>
 
   <!-- Eyebrow pill -->
@@ -57,16 +57,16 @@
   <!-- Quantified Metric Chips -->
   <g transform="translate(46, 204)" font-family="Segoe UI, -apple-system, sans-serif">
     <rect x="0" y="0" width="186" height="42" rx="10" fill="#0c1528" stroke="#38bdf8" stroke-opacity="0.32"/>
-    <text x="14" y="17" fill="#94a3b8" font-size="10.5" font-weight="600">WMS SINGLEFLIGHT</text>
-    <text x="14" y="34" fill="#38bdf8" font-size="13.5" font-weight="700">24 Miss → 1 Render</text>
+    <text x="14" y="17" fill="#94a3b8" font-size="10.5" font-weight="600">MVT v2.1 · SINGLEFLIGHT</text>
+    <text x="14" y="34" fill="#38bdf8" font-size="13.5" font-weight="700">-90% Tile · 24→1 Miss</text>
 
     <rect x="198" y="0" width="192" height="42" rx="10" fill="#0c1528" stroke="#34d399" stroke-opacity="0.32"/>
-    <text x="212" y="17" fill="#94a3b8" font-size="10.5" font-weight="600">PG16 PARTITIONING</text>
-    <text x="212" y="34" fill="#34d399" font-size="13.5" font-weight="700">O(1) DETACH · 75% Prune</text>
+    <text x="212" y="17" fill="#94a3b8" font-size="10.5" font-weight="600">PG16 BRIN · PARTITION</text>
+    <text x="212" y="34" fill="#34d399" font-size="13.5" font-weight="700">-98% Index · O(1) Detach</text>
 
     <rect x="402" y="0" width="186" height="42" rx="10" fill="#0c1528" stroke="#fbbf24" stroke-opacity="0.32"/>
-    <text x="416" y="17" fill="#94a3b8" font-size="10.5" font-weight="600">3D INSTANCED TWIN</text>
-    <text x="416" y="34" fill="#fbbf24" font-size="13.5" font-weight="700">2,500 Nodes · 1 Draw Call</text>
+    <text x="416" y="17" fill="#94a3b8" font-size="10.5" font-weight="600">3D REPLAY · WEB WORKER</text>
+    <text x="416" y="34" fill="#fbbf24" font-size="13.5" font-weight="700">10,000 Nodes · 60-Tick</text>
 
     <rect x="600" y="0" width="194" height="42" rx="10" fill="#0c1528" stroke="#fb7185" stroke-opacity="0.32"/>
     <text x="614" y="17" fill="#94a3b8" font-size="10.5" font-weight="600">EPSG:5186 · RTC PRECISION</text>
