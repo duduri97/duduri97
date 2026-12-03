@@ -39,7 +39,7 @@
     <circle cx="152" cy="104" r="6" fill="#ef4444" stroke="#050a14" stroke-width="2"/>
     <circle cx="152" cy="104" r="12" fill="none" stroke="#fb7185" stroke-opacity="0.65" stroke-width="1.4"/>
     <rect x="74" y="196" width="152" height="26" rx="13" fill="#0c1426" stroke="#38bdf8" stroke-opacity="0.45"/>
-    <text x="150" y="213" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em">4-REPO ECOSYSTEM v1.8</text>
+    <text x="150" y="213" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, -apple-system, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.06em">4-REPO ECOSYSTEM v2.0</text>
   </g>
 
   <!-- Eyebrow pill -->
