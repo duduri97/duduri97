@@ -58,6 +58,7 @@
 
 ## ✍️ 기술 블로그 ([dudurian.tistory.com](https://dudurian.tistory.com/))
 
+- [Redis 없이 PostgreSQL Partial Unique Index로 분산 스케줄러 락·서킷브레이커·Writable CTE 구현하기 (v1.8.0)](https://dudurian.tistory.com/200)
 - [래스터 WMS에서 MVT 벡터 타일(-90% 대역폭)로: SSE Last-Event-ID · PostgreSQL 16 BRIN · 3D 60틱 사고 리플레이 (4-Repo v1.7.0)](https://dudurian.tistory.com/199)
 - [WMS Singleflight 캐시 스탬피드 방어부터 PostgreSQL 16 파티션 프루닝, 평행 굴착 복도 버퍼까지 (4-Repo v1.6.0 고도화)](https://dudurian.tistory.com/198)
 - [지하시설물 2D·3D 단면 분석과 무누락 Hot·Cold 결합 v1.5: EPSG:5186 이격 경보 · Watermark Combiner · Advisory Lock](https://dudurian.tistory.com/197)
