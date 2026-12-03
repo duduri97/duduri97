@@ -82,17 +82,13 @@
 
 </details>
 
-## ✍️ 기술 블로그 ([dudurian.tistory.com](https://dudurian.tistory.com/))
+## 기술 블로그
 
-- [Redis 없이 PostgreSQL Partial Unique Index로 분산 스케줄러 락·서킷브레이커·Writable CTE 구현하기 (v1.8.0)](https://dudurian.tistory.com/200)
-- [래스터 WMS에서 MVT 벡터 타일(-90% 대역폭)로: SSE Last-Event-ID · PostgreSQL 16 BRIN · 3D 60틱 사고 리플레이 (4-Repo v1.7.0)](https://dudurian.tistory.com/199)
-- [WMS Singleflight 캐시 스탬피드 방어부터 PostgreSQL 16 파티션 프루닝, 평행 굴착 복도 버퍼까지 (4-Repo v1.6.0 고도화)](https://dudurian.tistory.com/198)
-- [지하시설물 2D·3D 단면 분석과 무누락 Hot·Cold 결합 v1.5: EPSG:5186 이격 경보 · Watermark Combiner · Advisory Lock](https://dudurian.tistory.com/197)
-- [공간데이터 위상 보정과 게이트웨이 캐시 동기화 v1.4: PostGIS ST_MakeValid · EPSG:5186 면적 왜곡 · Outbox 보상 · WMS ETag](https://dudurian.tistory.com/196)
-- [공간정보 게이트웨이와 3D 디지털 트윈 v1.3: SHA-256 상수시간 인증 · OGC API Features · 풀러 격리수준 · RTC 정밀도](https://dudurian.tistory.com/195)
-- [4-Repo 공간정보 생태계 고도화: Keyset 커서 페이징 · 무잠금 Token Bucket · 3D 단면 절토(ClippingPlane)](https://dudurian.tistory.com/194)
-- [활동 로그 상세 행을 75% 줄이면서 포렌식과 통계를 모두 지키는 모니터링 설계기](https://dudurian.tistory.com/193)
-- [공간정보 OpenAPI · 대용량 SQL 튜닝 · 2D/3D 디지털 트윈을 하나의 Dual-Mode 아키텍처로 엮기](https://dudurian.tistory.com/192)
+- [PostgreSQL로 분산 스케줄러 락과 서킷브레이커 구현](https://dudurian.tistory.com/200)
+- [PostGIS 위상 보정과 게이트웨이 캐시 동기화](https://dudurian.tistory.com/196)
+- [WMS에서 MVT로 전환하고 3D 사고 리플레이 연결](https://dudurian.tistory.com/199)
+
+[전체 글 보기](https://dudurian.tistory.com/)
 
 ---
 
