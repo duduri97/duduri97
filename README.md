@@ -30,7 +30,8 @@
 | **② 평행 근접굴착 (`denom == 0`)** | 1D 선분 교차 사각지대를 **트렌치 반폭 버퍼(`±1.1m`)**와 2D/3D 복도 볼륨으로 탐지 (`광통신관 침범`) | [**▶ 열기**](https://duduri97.github.io/realtime-3d-twin/#preset=parallel) |
 | **③ 2D → 3D 실시간 공간필터** | OpenLayers 다각형·반경 드로잉 → `InstancedMesh` 1-Draw-Call 유지 부분 하이라이트 & RTC 정밀도 비교 | [**▶ 열기**](https://duduri97.github.io/realtime-3d-twin/#preset=filter) |
 | **④ PostGIS 위상 검수 & 자동 보정** | 자기교차(`ST_IsValidDetail`) 검출 · **`ST_MakeValid` 원클릭 보정** · `EPSG:5186` `+59.1%` 면적 보정 · NDJSON 내보내기 | [**▶ 열기**](https://duduri97.github.io/spatial-data-qa/) |
-| **⑤ 60틱 사고 리플레이 (`v1.7.0`)** | 60틱 열·진동 이상 전파 타임슬라이더 스크러버 · **`10,000대` Web Worker 오프로딩** · OpenLayers MVT 벡터 타일 토글 | [**▶ 열기**](https://duduri97.github.io/realtime-3d-twin/#preset=replay) |
+| **⑤ 60틱 사고 리플레이** | 60틱 열·진동 이상 전파 타임슬라이더 스크러버 · **`10,000대` Web Worker 오프로딩** · OpenLayers MVT 벡터 타일 토글 | [**▶ 열기**](https://duduri97.github.io/realtime-3d-twin/#preset=replay) |
+| **⑥ 마스터 동기화 & 서킷브레이커 (`v1.8.0`)** | Zero-Redis Partial Unique Index 락 · 순수 함수 Diff Planner(`Dry-Run`) · 원천 0건 / `>20%` 대량중단 자동 차단 | [**▶ 열기**](https://duduri97.github.io/realtime-3d-twin/#preset=reconcile) |
 
 ---
 
@@ -42,16 +43,16 @@
 
 ---
 
-## 🏗️ 4-Repo 연동 아키텍처 & 정량 검증 성과 (`v1.7.0`)
+## 🏗️ 4-Repo 연동 아키텍처 & 정량 검증 성과 (`v1.8.0`)
 
 모든 레포지토리는 **단독 실행·자동화 테스트(CI)**가 가능하며, 루트 `docker-compose.ecosystem.yml` 하나로 **PostGIS 16 + 백엔드 3종 + 프론트엔드 2종** 전체 생태계를 연동 기동할 수 있습니다.
 
-| 레포지토리 | 역할 & 핵심 구현 (`v1.7.0`) | 정량 · 자동화 검증 성과 | 바로가기 |
+| 레포지토리 | 역할 & 핵심 구현 (`v1.8.0`) | 정량 · 자동화 검증 성과 | 바로가기 |
 | :--- | :--- | :--- | :---: |
-| **[spatial-openapi-sdk](https://github.com/duduri97/spatial-openapi-sdk)** | **MVT v2.1 벡터 타일(`.mvt`)** · 무폴링 **SSE(`Last-Event-ID`)** · **Prometheus** · WMS `Singleflight` · `EPSG:5186` 평행 트렌치 API | MVT 대역폭 **`~90%` 절감** · 동시 미스 **`24→1`** · `22/22` JUnit + PG16 CI | [Code](https://github.com/duduri97/spatial-openapi-sdk) · [v1.7.0](https://github.com/duduri97/spatial-openapi-sdk/releases/tag/v1.7.0) |
-| **[sql-tuning-lab](https://github.com/duduri97/sql-tuning-lab)** | **PostgreSQL 16 `BRIN` vs `B-Tree` 인덱스 랩** · `PARTITION BY RANGE` & `DETACH` · Hot/Cold `Watermark Combiner` · `pg_try_advisory_xact_lock` | **`BRIN` 인덱스 `90~99%` 절감** · `DETACH` `~25%` 즉시 회수 · `10/10` JUnit | [Code](https://github.com/duduri97/sql-tuning-lab) · [v1.7.0](https://github.com/duduri97/sql-tuning-lab/releases/tag/v1.7.0) |
-| **[realtime-3d-twin](https://github.com/duduri97/realtime-3d-twin)** | **60틱 사고 리플레이 스크러버** · **`10,000대` Web Worker** · OpenLayers MVT + Three.js `InstancedMesh` · 평행 트렌치 볼륨 · URL 퍼머링크 | **`10,000대` `1 Draw Call`** · GPU Float32 **`456mm→0.008mm`** · `11/11` Vitest + **Playwright E2E CI** | [Code](https://github.com/duduri97/realtime-3d-twin) · [Live](https://duduri97.github.io/realtime-3d-twin/#preset=replay) |
-| **[spatial-data-qa](https://github.com/duduri97/spatial-data-qa)** | PostGIS `ST_IsValidDetail`·`ST_MakeValid` 원클릭 승격 · Zero-DOM 스트리밍 DoS 방어 · **스트리밍 GeoJSON/NDJSON 내보내기** · Outbox 보상 | 메모리 `O(1)` 좌표폭탄 차단 · **`+59.1%` 면적 보정** · `CWE-113` 안전 스트리밍 Export | [Code](https://github.com/duduri97/spatial-data-qa) · [Live](https://duduri97.github.io/spatial-data-qa/) |
+| **[spatial-openapi-sdk](https://github.com/duduri97/spatial-openapi-sdk)** | **2단계 마스터 동기화 스케줄러 & 서킷브레이커** · MVT v2.1 벡터 타일 · SSE(`Last-Event-ID`) · Prometheus · WMS `Singleflight` | MVT **`~90%` 절감** · 동시 미스 **`24→1`** · `EMPTY/MASS_STOP` 자동 차단 · `24/24` JUnit | [Code](https://github.com/duduri97/spatial-openapi-sdk) · [v1.8.0](https://github.com/duduri97/spatial-openapi-sdk/releases/tag/v1.8.0) |
+| **[sql-tuning-lab](https://github.com/duduri97/sql-tuning-lab)** | **PG16 Partial Unique Index 분산 락 + Stale Reaper + Writable CTE** · `BRIN` vs `B-Tree` · `PARTITION BY RANGE` · Hot/Cold 결합기 | **1 Winner / 7 Skip** · Writable CTE **`60/60` 원자 감사** · `BRIN` `90~99%` 절감 · `11/11` JUnit | [Code](https://github.com/duduri97/sql-tuning-lab) · [v1.8.0](https://github.com/duduri97/sql-tuning-lab/releases/tag/v1.8.0) |
+| **[realtime-3d-twin](https://github.com/duduri97/realtime-3d-twin)** | **동기화 스케줄러·서킷브레이커 관제 탭** · 60틱 사고 리플레이 · `10,000대` Web Worker · OpenLayers MVT + Three.js `InstancedMesh` | **`10,000대` `1 Draw Call`** · RTC **`456mm→0.008mm`** · `11/11` Vitest + **Playwright E2E CI** | [Code](https://github.com/duduri97/realtime-3d-twin) · [Live](https://duduri97.github.io/realtime-3d-twin/#preset=reconcile) |
+| **[spatial-data-qa](https://github.com/duduri97/spatial-data-qa)** | PostGIS `ST_IsValidDetail`·`ST_MakeValid` 원클릭 승격 · Zero-DOM 스트리밍 DoS 방어 · 스트리밍 GeoJSON/NDJSON 내보내기 · Outbox 보상 | 메모리 `O(1)` 좌표폭탄 차단 · **`+59.1%` 면적 보정** · `CWE-113` 안전 스트리밍 Export | [Code](https://github.com/duduri97/spatial-data-qa) · [Live](https://duduri97.github.io/spatial-data-qa/) |
 
 ---
 
