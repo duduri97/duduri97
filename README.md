@@ -1,10 +1,11 @@
 # Java · Spring Boot 백엔드 개발자
 
-공간정보 API와 운영 기능을 개발합니다. PostgreSQL/PostGIS로 공간데이터를 검증하고, 데이터가 배포된 뒤 지도에서 어떻게 보이는지까지 확인하는 개인 프로젝트를 만들고 있습니다.
+공간정보 API와 운영 기능을 개발합니다. 현업에서 Oracle 실행 계획을 분석하고 조회 구조와 인덱스를 조정해 **전자고지 발송 이력 조회를 18.6초에서 0.02초로** 줄였습니다.
 
-**[공간데이터 QA 대시보드 열기](https://duduri97.github.io/spatial-data-qa/)** · [소스 코드](https://github.com/duduri97/spatial-data-qa)
+## 대표 데모
 
-읽기 전용 샘플입니다. 오류 항목을 클릭하면 지도에서 위치를 볼 수 있고, 자동 보정 버튼을 누르면 검증을 통과한 후보 버전을 확인할 수 있습니다.
+- [공간데이터 QA·배포 대시보드](https://duduri97.github.io/spatial-data-qa/) · 샘플 오류를 골라 지도에서 위치를 확인하고 자동 보정 전후를 비교할 수 있습니다.
+- [2D·3D 디지털 트윈](https://duduri97.github.io/realtime-3d-twin/#preset=replay) · 사고 리플레이 타임라인을 움직여 설비 이상이 퍼지는 과정을 확인할 수 있습니다.
 
 ## 개인 프로젝트
 
@@ -17,7 +18,8 @@
 
 [기술 블로그](https://dudurian.tistory.com/)
 
----
+<details>
+<summary>전체 데모 시나리오와 기술 검증 기록</summary>
 
 <div align="center">
   <img src="./assets/hero-banner.svg" alt="김기남 duduri97 — Geospatial & Enterprise Backend Engineer" width="100%" />
@@ -77,6 +79,8 @@
 | **[spatial-data-qa](https://github.com/duduri97/spatial-data-qa)** | PostGIS `ST_IsValidDetail`·`ST_MakeValid` 원클릭 승격 · Zero-DOM 스트리밍 DoS 방어 · 스트리밍 GeoJSON/NDJSON 내보내기 · Outbox 보상 | 메모리 `O(1)` 좌표폭탄 차단 · **`+59.1%` 면적 보정** · `CWE-113` 안전 스트리밍 Export | [Code](https://github.com/duduri97/spatial-data-qa) · [Live](https://duduri97.github.io/spatial-data-qa/) |
 
 ---
+
+</details>
 
 ## ✍️ 기술 블로그 ([dudurian.tistory.com](https://dudurian.tistory.com/))
 
