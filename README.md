@@ -1,3 +1,24 @@
+# Java · Spring Boot 백엔드 개발자
+
+공간정보 API와 운영 기능을 개발합니다. PostgreSQL/PostGIS로 공간데이터를 검증하고, 데이터가 배포된 뒤 지도에서 어떻게 보이는지까지 확인하는 개인 프로젝트를 만들고 있습니다.
+
+**[공간데이터 QA 대시보드 열기](https://duduri97.github.io/spatial-data-qa/)** · [소스 코드](https://github.com/duduri97/spatial-data-qa)
+
+읽기 전용 샘플입니다. 오류 항목을 클릭하면 지도에서 위치를 볼 수 있고, 자동 보정 버튼을 누르면 검증을 통과한 후보 버전을 확인할 수 있습니다.
+
+## 개인 프로젝트
+
+| 프로젝트 | 구현한 내용 |
+| --- | --- |
+| [공간데이터 QA·배포](https://github.com/duduri97/spatial-data-qa) | GeoJSON 검증, 지도 오류 표시, 버전 배포·롤백, 동시 배포 충돌 검사 |
+| [SQL 튜닝 실험실](https://github.com/duduri97/sql-tuning-lab) | PostgreSQL에서 파티션, 인덱스, 동시 실행 제어를 실험하고 결과 비교 |
+| [공간정보 OpenAPI](https://github.com/duduri97/spatial-openapi-sdk) | Spring Boot 기반 지도 API, 좌표 변환, 동일 WMS 요청의 원본 호출 합치기 |
+| [2D·3D 디지털 트윈](https://github.com/duduri97/realtime-3d-twin) | 2D 지도와 3D 설비 화면 연동, 공간 필터링, 반복 설비 인스턴싱 |
+
+[기술 블로그](https://dudurian.tistory.com/)
+
+---
+
 <div align="center">
   <img src="./assets/hero-banner.svg" alt="김기남 duduri97 — Geospatial & Enterprise Backend Engineer" width="100%" />
   <br /><br />
