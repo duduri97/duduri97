@@ -5,7 +5,11 @@
 ## 대표 데모
 
 - [공간데이터 QA·배포 대시보드](https://duduri97.github.io/spatial-data-qa/?from=github) · 샘플 오류를 골라 지도에서 위치를 확인하고 자동 보정 전후를 비교할 수 있습니다.
-- [2D·3D 디지털 트윈](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=replay) · 사고 리플레이 타임라인을 움직여 설비 이상이 퍼지는 과정을 확인할 수 있습니다.
+- [2D·3D 디지털 트윈](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=replay) · 사고 리플레이 타임라인, 양방향 2D↔3D 동기화, 통합 인증 암복호화를 브라우저에서 바로 확인할 수 있습니다.
+
+| 2D·3D 디지털 트윈 · 지하관로 단면 ([Live](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=subsurface)) | PostGIS 위상 검수 · `ST_MakeValid` 보정 ([Live](https://duduri97.github.io/spatial-data-qa/?from=github)) |
+| :---: | :---: |
+| [![realtime-3d-twin preview](./assets/preview-twin.png)](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=subsurface) | [![spatial-data-qa preview](./assets/preview-qa.png)](https://duduri97.github.io/spatial-data-qa/?from=github) |
 
 ## 개인 프로젝트
 
@@ -73,7 +77,7 @@
 
 | 레포지토리 | 역할 & 핵심 구현 | 정량 · 자동화 검증 성과 | 바로가기 |
 | :--- | :--- | :--- | :---: |
-| **[spatial-openapi-sdk](https://github.com/duduri97/spatial-openapi-sdk)** | **통합 인증(ID/PW·SSO·Email OTP) & AES-256-GCM/HMAC Blind Index** · 2단계 동기화 스케줄러 · MVT v2.1 · SSE · WMS `Singleflight` | MVT **`~90%` 절감** · 동시 미스 **`24→1`** · SSO 리플레이 `409` 차단 · `26/26` JUnit | [Code](https://github.com/duduri97/spatial-openapi-sdk) |
+| **[spatial-openapi-sdk](https://github.com/duduri97/spatial-openapi-sdk)** | **통합 인증(ID/PW·SSO·Email OTP) & AES-256-GCM/HMAC Blind Index** · 2단계 동기화 스케줄러 · MVT v2.1 · SSE · WMS `Singleflight` · 쿠키리스 텔레메트리 | MVT **`11,182 TPS` (`p95 11.55ms`, `-96.5%` 대역폭)** · 동시 미스 **`24→1`** · `27/27` JUnit | [Code](https://github.com/duduri97/spatial-openapi-sdk) · [Load](https://github.com/duduri97/spatial-openapi-sdk/blob/main/docs/LOAD_TEST_REPORT.md) |
 | **[sql-tuning-lab](https://github.com/duduri97/sql-tuning-lab)** | **PG16 Partial Unique Index 분산 락 + Stale Reaper + Writable CTE** · `BRIN` vs `B-Tree` · `PARTITION BY RANGE` · Hot/Cold 결합기 | **1 Winner / 7 Skip** · Writable CTE **`60/60` 원자 감사** · `BRIN` `90~99%` 절감 · `11/11` JUnit | [Code](https://github.com/duduri97/sql-tuning-lab) |
 | **[realtime-3d-twin](https://github.com/duduri97/realtime-3d-twin)** | **통합 인증·암복호화 인스펙터(Web Crypto)** · **양방향 2D↔3D 카메라·줌·방위각 동기화 & 나침반 HUD** · 60틱 리플레이 · `10,000대` Web Worker | **`10,000대` `1 Draw Call`** · RTC **`456mm→0.008mm`** · `14/14` Vitest + **Playwright E2E CI** | [Code](https://github.com/duduri97/realtime-3d-twin) |
 | **[spatial-data-qa](https://github.com/duduri97/spatial-data-qa)** | PostGIS `ST_IsValidDetail`·`ST_MakeValid` 원클릭 승격 · Zero-DOM 스트리밍 DoS 방어 · 스트리밍 GeoJSON/NDJSON 내보내기 · Outbox 보상 | 메모리 `O(1)` 좌표폭탄 차단 · **`+59.1%` 면적 보정** · `CWE-113` 안전 스트리밍 Export | [Code](https://github.com/duduri97/spatial-data-qa) · [Live](https://duduri97.github.io/spatial-data-qa/?from=github) |
