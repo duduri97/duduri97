@@ -4,8 +4,8 @@
 
 ## 대표 데모
 
-- [공간데이터 QA·배포 대시보드](https://duduri97.github.io/spatial-data-qa/?from=github) · 샘플 오류를 골라 지도에서 위치를 확인하고 자동 보정 전후를 비교할 수 있습니다.
-- [2D·3D 디지털 트윈](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=replay) · 사고 리플레이 타임라인, 양방향 2D↔3D 동기화, 통합 인증 암복호화를 브라우저에서 바로 확인할 수 있습니다.
+- [공간데이터 QA · 한국 좌표계 변환기 · 풀 계산기](https://duduri97.github.io/spatial-data-qa/?from=github) · `EPSG:4326↔5179↔5186↔3857` 단건·CSV 일괄 변환, WKT/WFS-T 코드 생성, HikariCP×PgBouncer 풀 계산기, PostGIS 위상 자동 보정을 서버 전송 없이 브라우저에서 바로 실행할 수 있습니다.
+- [2D·3D 디지털 트윈](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=replay) · `dFdx/dFdy` 백색 입체 GLSL 셰이더, 연도별 시계열 VRAM 트리밍, 양방향 2D↔3D 동기화, 내 GeoJSON/CSV 3D 시각화, 통합 인증 암복호화를 바로 체험할 수 있습니다.
 
 | 2D·3D 디지털 트윈 · 지하관로 & 리플레이 ([Live](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=subsurface)) | PostGIS 위상 검수 · `ST_MakeValid` 보정 ([Live](https://duduri97.github.io/spatial-data-qa/?from=github)) |
 | :---: | :---: |
