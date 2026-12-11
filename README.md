@@ -12,14 +12,23 @@
 | :---: | :---: |
 | [![realtime-3d-twin animated tour](./assets/demo-tour.gif)](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=subsurface) | [![spatial-data-qa preview](./assets/preview-qa.png)](https://duduri97.github.io/spatial-data-qa/?from=github) |
 
-## 개인 프로젝트
+## 개인 프로젝트 & 아키텍처 한눈에 보기
 
-| 프로젝트 | 구현한 내용 |
-| --- | --- |
-| [공간데이터 QA·배포](https://github.com/duduri97/spatial-data-qa) | GeoJSON 검증, 지도 오류 표시, 버전 배포·롤백, 동시 배포 충돌 검사 |
-| [SQL 튜닝 실험실](https://github.com/duduri97/sql-tuning-lab) | PostgreSQL에서 파티션, 인덱스, 동시 실행 제어를 실험하고 결과 비교 |
-| [공간정보 OpenAPI](https://github.com/duduri97/spatial-openapi-sdk) | Spring Boot 기반 지도 API, 좌표 변환, 동일 WMS 요청의 원본 호출 합치기 |
-| [2D·3D 디지털 트윈](https://github.com/duduri97/realtime-3d-twin) | 2D 지도와 3D 설비 화면 연동, 공간 필터링, 반복 설비 인스턴싱 |
+```mermaid
+flowchart LR
+    Portal["duduri97.github.io — 무료 GIS·DB 도구 6종 (KO/EN · Ctrl+K)"] --> QA["spatial-data-qa — PostGIS ST_MakeValid · 100점 QA"]
+    Portal --> Twin["realtime-3d-twin — 2D/3D · GLSL 셰이더 · BFS 밸브 차단"]
+    QA -->|"Outbox Webhook"| SDK["spatial-openapi-sdk — MVT 11k TPS · Singleflight · RoleProxy · JaCoCo 87.9%"]
+    Twin -->|"MVT / SSE / Auth"| SDK
+    SDK --> PG[("PostgreSQL 16 + PostGIS 3.4 — sql-tuning-lab: BRIN · TMP-to-SERVICE 게이트")]
+```
+
+| 프로젝트 | 구현한 내용 | 검증 지표 |
+| --- | --- | --- |
+| [공간정보 OpenAPI](https://github.com/duduri97/spatial-openapi-sdk) | MVT v2.1 · WMS Singleflight · 통합 인증(`AES-256-GCM`) · 한시 권한 위임(`RoleProxy`) · CIDR 정책 · 6종 공간분석 | **`11,182 TPS` (`-96.5%`) · JaCoCo `87.9%` · `39/39` JUnit** |
+| [SQL 튜닝 실험실](https://github.com/duduri97/sql-tuning-lab) | `TMP→SERVICE` 품질 게이트 · 폭주 로그 `10m→5s` 이분할 · Writable-CTE 원장 · Partial Index 락 · `BRIN` | **1 Winner/7 Skip · `BRIN` `-90~99%` · `16/16` JUnit (PG16)** |
+| [2D·3D 디지털 트윈](https://github.com/duduri97/realtime-3d-twin) | BFS 지하관망 밸브 차단 시뮬레이터 · `dFdx/dFdy` GLSL 셰이더 · 7대 시설물 이격 진단 · 양방향 2D↔3D 동기화 | **`10,000대` 1 Draw Call · `25/25` Vitest + Playwright E2E** |
+| [공간데이터 QA·배포](https://github.com/duduri97/spatial-data-qa) | PostGIS `ST_MakeValid` 보정 · 100점 CSV/GeoJSON 품질 프로파일러 · 한국 4종 좌표계 변환기 · Outbox 보상 | **`+59.1%` 면적 보정 · `O(1)` DoS 방어 · `15/15` Vitest** |
 
 [기술 블로그](https://dudurian.tistory.com/)
 
