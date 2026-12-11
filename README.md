@@ -7,9 +7,9 @@
 - [공간데이터 QA·배포 대시보드](https://duduri97.github.io/spatial-data-qa/?from=github) · 샘플 오류를 골라 지도에서 위치를 확인하고 자동 보정 전후를 비교할 수 있습니다.
 - [2D·3D 디지털 트윈](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=replay) · 사고 리플레이 타임라인, 양방향 2D↔3D 동기화, 통합 인증 암복호화를 브라우저에서 바로 확인할 수 있습니다.
 
-| 2D·3D 디지털 트윈 · 지하관로 단면 ([Live](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=subsurface)) | PostGIS 위상 검수 · `ST_MakeValid` 보정 ([Live](https://duduri97.github.io/spatial-data-qa/?from=github)) |
+| 2D·3D 디지털 트윈 · 지하관로 & 리플레이 ([Live](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=subsurface)) | PostGIS 위상 검수 · `ST_MakeValid` 보정 ([Live](https://duduri97.github.io/spatial-data-qa/?from=github)) |
 | :---: | :---: |
-| [![realtime-3d-twin preview](./assets/preview-twin.png)](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=subsurface) | [![spatial-data-qa preview](./assets/preview-qa.png)](https://duduri97.github.io/spatial-data-qa/?from=github) |
+| [![realtime-3d-twin animated tour](./assets/demo-tour.gif)](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=subsurface) | [![spatial-data-qa preview](./assets/preview-qa.png)](https://duduri97.github.io/spatial-data-qa/?from=github) |
 
 ## 개인 프로젝트
 
