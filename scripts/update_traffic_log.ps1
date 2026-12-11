@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
-  Collects 14-day GitHub Traffic API metrics across the 5 portfolio repositories
-  and appends a new weekly row to metrics/WEEKLY_TRAFFIC_LOG.md.
+  Collects 14-day GitHub Traffic API metrics across the 6 portfolio repositories
+  (including duduri97.github.io) and appends a new weekly row to metrics/WEEKLY_TRAFFIC_LOG.md.
 .NOTES
   Uses $env:GITHUB_TOKEN (or local Git Credential Manager github.com token).
   Never prints or stores raw token values.
@@ -27,7 +27,7 @@ $headers = @{
     "Accept"        = "application/vnd.github+json"
 }
 
-$repos = @("realtime-3d-twin", "spatial-openapi-sdk", "sql-tuning-lab", "spatial-data-qa", "duduri97")
+$repos = @("realtime-3d-twin", "spatial-openapi-sdk", "sql-tuning-lab", "spatial-data-qa", "duduri97", "duduri97.github.io")
 $stats = @{}
 $totalUniq = 0
 $allRefs = @{}
@@ -50,7 +50,7 @@ $refSummary = if ($allRefs.Count -eq 0) {
 }
 
 $today = (Get-Date).ToString("yyyy-MM-dd")
-$row = "| **$today** | $($stats['realtime-3d-twin']) | $($stats['spatial-openapi-sdk']) | $($stats['sql-tuning-lab']) | $($stats['spatial-data-qa']) | $($stats['duduri97']) | **$totalUniq** | $refSummary | $Note |"
+$row = "| **$today** | $($stats['realtime-3d-twin']) | $($stats['spatial-openapi-sdk']) | $($stats['sql-tuning-lab']) | $($stats['spatial-data-qa']) | $($stats['duduri97']) | $($stats['duduri97.github.io']) | **$totalUniq** | $refSummary | $Note |"
 
 $logPath = Join-Path $PSScriptRoot "..\metrics\WEEKLY_TRAFFIC_LOG.md"
 Add-Content -Path $logPath -Value $row -Encoding UTF8

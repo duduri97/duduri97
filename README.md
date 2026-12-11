@@ -4,9 +4,9 @@
 
 ## 대표 데모 & 무료 도구 허브
 
-- **[GIS · 백엔드 무료 브라우저 도구 허브](https://duduri97.github.io/)** · 설치·서버 전송 없이 0클릭으로 쓰는 한국 좌표계(`EPSG:4326↔5179↔5186↔3857`) 변환기, 공간분석, 풀 계산기, 3D 트윈 통합 허브
-- [공간데이터 QA · 한국 좌표계 변환기 · 풀 계산기](https://duduri97.github.io/spatial-data-qa/?from=github) · 지도 클릭 4종 좌표계 동시 복사, CSV 일괄 변환, 브라우저 공간분석(Buffer/거리/교차), HikariCP×PgBouncer 풀 계산기, PostGIS 위상 자동 보정
-- [2D·3D 디지털 트윈](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=replay) · `dFdx/dFdy` 백색 입체 GLSL 셰이더, 연도별 시계열 VRAM 트리밍, 양방향 2D↔3D 동기화, 내 GeoJSON/CSV 3D 시각화, 통합 인증 암복호화
+- **[GIS · 백엔드 무료 브라우저 도구 허브](https://duduri97.github.io/)** · 설치·서버 전송 없이 바로 쓰는 전용 도구 모음 ([좌표계 변환기](https://duduri97.github.io/tools/crs-converter/?from=github) · [HikariCP 풀 계산기](https://duduri97.github.io/tools/hikaricp-calculator/?from=github) · [GeoJSON 100점 QA](https://duduri97.github.io/tools/geojson-qa/?from=github) · [AES-256-GCM](https://duduri97.github.io/tools/crypto-blind-index/?from=github))
+- [공간데이터 QA · 100점 품질 프로파일러 · 좌표 변환기](https://duduri97.github.io/spatial-data-qa/?from=github) · 지도 클릭 4종 좌표계 동시 복사, CSV/GeoJSON 100점 품질 진단, CSV 일괄 변환, 브라우저 공간분석(Buffer/거리/교차), PostGIS 위상 자동 보정
+- [2D·3D 디지털 트윈 · 북마크 · 7대 지하시설물 이격 진단](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=replay) · `dFdx/dFdy` 백색 입체 GLSL 셰이더, 연도별 시계열 VRAM 트리밍, 작업 북마크(최대 5개), 7대 지하시설물 굴착 이격거리 JSON 진단, 양방향 2D↔3D 동기화, 통합 인증 암복호화
 
 | 2D·3D 디지털 트윈 · 지하관로 & 리플레이 ([Live](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=subsurface)) | PostGIS 위상 검수 · `ST_MakeValid` 보정 ([Live](https://duduri97.github.io/spatial-data-qa/?from=github)) |
 | :---: | :---: |
@@ -78,10 +78,10 @@
 
 | 레포지토리 | 역할 & 핵심 구현 | 정량 · 자동화 검증 성과 | 바로가기 |
 | :--- | :--- | :--- | :---: |
-| **[spatial-openapi-sdk](https://github.com/duduri97/spatial-openapi-sdk)** | **통합 인증(ID/PW·SSO·Email OTP) & AES-256-GCM/HMAC Blind Index** · 2단계 동기화 스케줄러 · MVT v2.1 · SSE · WMS `Singleflight` · 쿠키리스 텔레메트리 | MVT **`11,182 TPS` (`p95 11.55ms`, `-96.5%` 대역폭)** · 동시 미스 **`24→1`** · `27/27` JUnit | [Code](https://github.com/duduri97/spatial-openapi-sdk) · [Load](https://github.com/duduri97/spatial-openapi-sdk/blob/main/docs/LOAD_TEST_REPORT.md) |
-| **[sql-tuning-lab](https://github.com/duduri97/sql-tuning-lab)** | **PG16 Partial Unique Index 분산 락 + Stale Reaper + Writable CTE** · `BRIN` vs `B-Tree` · `PARTITION BY RANGE` · Hot/Cold 결합기 | **1 Winner / 7 Skip** · Writable CTE **`60/60` 원자 감사** · `BRIN` `90~99%` 절감 · `11/11` JUnit | [Code](https://github.com/duduri97/sql-tuning-lab) |
-| **[realtime-3d-twin](https://github.com/duduri97/realtime-3d-twin)** | **통합 인증·암복호화 인스펙터(Web Crypto)** · **양방향 2D↔3D 카메라·줌·방위각 동기화 & 나침반 HUD** · 60틱 리플레이 · `10,000대` Web Worker | **`10,000대` `1 Draw Call`** · RTC **`456mm→0.008mm`** · `14/14` Vitest + **Playwright E2E CI** | [Code](https://github.com/duduri97/realtime-3d-twin) |
-| **[spatial-data-qa](https://github.com/duduri97/spatial-data-qa)** | PostGIS `ST_IsValidDetail`·`ST_MakeValid` 원클릭 승격 · Zero-DOM 스트리밍 DoS 방어 · 스트리밍 GeoJSON/NDJSON 내보내기 · Outbox 보상 | 메모리 `O(1)` 좌표폭탄 차단 · **`+59.1%` 면적 보정** · `CWE-113` 안전 스트리밍 Export | [Code](https://github.com/duduri97/spatial-data-qa) · [Live](https://duduri97.github.io/spatial-data-qa/?from=github) |
+| **[spatial-openapi-sdk](https://github.com/duduri97/spatial-openapi-sdk)** | **통합 인증(ID/PW·SSO·Email OTP) & AES-256-GCM/HMAC Blind Index** · 동적 CSP 임베드·SDK `.zip` 패키저 · 6종 공간분석(`Semaphore` 큐) · 2-Phase 파일/비동기 Export · MVT v2.1 · WMS `Singleflight` | MVT **`11,182 TPS` (`p95 11.55ms`, `-96.5%` 대역폭)** · JaCoCo **`88.3%`** · `36/36` JUnit | [Code](https://github.com/duduri97/spatial-openapi-sdk) · [Load](https://github.com/duduri97/spatial-openapi-sdk/blob/main/docs/LOAD_TEST_REPORT.md) |
+| **[sql-tuning-lab](https://github.com/duduri97/sql-tuning-lab)** | **폭주 로그 `10m→5s` 이분할 아카이버** · **Writable-CTE 불변 차단 원장** · **HikariCP×PgBouncer 포화 진단** · PG16 Partial Unique Index 분산 락 · `BRIN` vs `B-Tree` | **1 Winner / 7 Skip** · Writable CTE **`60/60` 원자 감사** · `BRIN` `90~99%` 절감 · `14/14` JUnit | [Code](https://github.com/duduri97/sql-tuning-lab) |
+| **[realtime-3d-twin](https://github.com/duduri97/realtime-3d-twin)** | **`dFdx/dFdy` 백색 입체 GLSL 셰이더** · **작업 북마크(최대 5개) & 7대 지하시설물 이격 진단 JSON** · 연도별 VRAM 트리밍 · 양방향 2D↔3D 동기화 · `10,000대` Web Worker | **`10,000대` `1 Draw Call`** · RTC **`456mm→0.008mm`** · `22/22` Vitest + **Playwright E2E CI** | [Code](https://github.com/duduri97/realtime-3d-twin) |
+| **[spatial-data-qa](https://github.com/duduri97/spatial-data-qa)** | **100점 CSV/GeoJSON 품질 프로파일러** · **한국 4종 좌표계 변환기 & 지도 피커** · PostGIS `ST_IsValidDetail`·`ST_MakeValid` 원클릭 승격 · Zero-DOM 스트리밍 DoS 방어 | 메모리 `O(1)` 좌표폭탄 차단 · **`+59.1%` 면적 보정** · `15/15` Vitest + Backend CI | [Code](https://github.com/duduri97/spatial-data-qa) · [Live](https://duduri97.github.io/spatial-data-qa/?from=github) |
 
 ---
 
