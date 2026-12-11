@@ -88,6 +88,7 @@
 
 ## 기술 블로그
 
+- [브라우저 로컬 한국 좌표계(EPSG:5179·5186) 변환기 · HikariCP 풀 계산기 · 3D GLSL 셰이더 구현기](https://dudurian.tistory.com/201)
 - [PostgreSQL로 분산 스케줄러 락과 서킷브레이커 구현](https://dudurian.tistory.com/200)
 - [PostGIS 위상 보정과 게이트웨이 캐시 동기화](https://dudurian.tistory.com/196)
 - [WMS에서 MVT로 전환하고 3D 사고 리플레이 연결](https://dudurian.tistory.com/199)
