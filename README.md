@@ -2,10 +2,11 @@
 
 공간정보 API와 운영 기능을 개발합니다. 현업에서 Oracle 실행 계획을 분석하고 조회 구조와 인덱스를 조정해 **전자고지 발송 이력 조회를 18.6초에서 0.02초로** 줄였습니다.
 
-## 대표 데모
+## 대표 데모 & 무료 도구 허브
 
-- [공간데이터 QA · 한국 좌표계 변환기 · 풀 계산기](https://duduri97.github.io/spatial-data-qa/?from=github) · `EPSG:4326↔5179↔5186↔3857` 단건·CSV 일괄 변환, WKT/WFS-T 코드 생성, HikariCP×PgBouncer 풀 계산기, PostGIS 위상 자동 보정을 서버 전송 없이 브라우저에서 바로 실행할 수 있습니다.
-- [2D·3D 디지털 트윈](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=replay) · `dFdx/dFdy` 백색 입체 GLSL 셰이더, 연도별 시계열 VRAM 트리밍, 양방향 2D↔3D 동기화, 내 GeoJSON/CSV 3D 시각화, 통합 인증 암복호화를 바로 체험할 수 있습니다.
+- **[GIS · 백엔드 무료 브라우저 도구 허브](https://duduri97.github.io/)** · 설치·서버 전송 없이 0클릭으로 쓰는 한국 좌표계(`EPSG:4326↔5179↔5186↔3857`) 변환기, 공간분석, 풀 계산기, 3D 트윈 통합 허브
+- [공간데이터 QA · 한국 좌표계 변환기 · 풀 계산기](https://duduri97.github.io/spatial-data-qa/?from=github) · 지도 클릭 4종 좌표계 동시 복사, CSV 일괄 변환, 브라우저 공간분석(Buffer/거리/교차), HikariCP×PgBouncer 풀 계산기, PostGIS 위상 자동 보정
+- [2D·3D 디지털 트윈](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=replay) · `dFdx/dFdy` 백색 입체 GLSL 셰이더, 연도별 시계열 VRAM 트리밍, 양방향 2D↔3D 동기화, 내 GeoJSON/CSV 3D 시각화, 통합 인증 암복호화
 
 | 2D·3D 디지털 트윈 · 지하관로 & 리플레이 ([Live](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=subsurface)) | PostGIS 위상 검수 · `ST_MakeValid` 보정 ([Live](https://duduri97.github.io/spatial-data-qa/?from=github)) |
 | :---: | :---: |
