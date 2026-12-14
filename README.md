@@ -2,6 +2,9 @@
 
 공간정보 API와 운영 기능을 개발합니다. 현업에서 Oracle 실행 계획을 분석하고 조회 구조와 인덱스를 조정해 **전자고지 발송 이력 조회를 18.6초에서 0.02초로** 줄였습니다.
 
+> **English Overview**: Geospatial & Java 21 / Spring Boot Backend Engineer building high-throughput OGC/MVT spatial gateways (`11,182 TPS`, `-96.5%` bandwidth), PostgreSQL 16 concurrency & tuning labs (`18.6s → 0.02s`), and browser-native 2D/3D WebGL digital twins (`10,000` nodes in 1 draw call).  
+> **🇺🇸 Zero-Upload English Browser Tools**: [Korean CRS Converter (`EPSG:5179/5186`)](https://duduri97.github.io/en/tools/crs-converter/?from=github) · [WKT ↔ GeoJSON Map Editor](https://duduri97.github.io/en/tools/wkt-geojson/?from=github) · [PostgreSQL `EXPLAIN ANALYZE` Visualizer](https://duduri97.github.io/en/tools/explain-analyzer/?from=github) · [HikariCP × PgBouncer Calculator](https://duduri97.github.io/en/tools/hikaricp-calculator/?from=github)
+
 ## 대표 데모 & 무료 도구 허브
 
 - **[GIS · 백엔드 무료 브라우저 도구 허브](https://duduri97.github.io/)** · 설치·서버 전송 없이 바로 쓰는 전용 도구 6종 ([좌표계 변환기](https://duduri97.github.io/tools/crs-converter/?from=github) · [WKT↔GeoJSON](https://duduri97.github.io/tools/wkt-geojson/?from=github) · [EXPLAIN 진단기](https://duduri97.github.io/tools/explain-analyzer/?from=github) · [HikariCP 풀 계산기](https://duduri97.github.io/tools/hikaricp-calculator/?from=github) · [GeoJSON 100점 QA](https://duduri97.github.io/tools/geojson-qa/?from=github) · [AES-256-GCM](https://duduri97.github.io/tools/crypto-blind-index/?from=github))
