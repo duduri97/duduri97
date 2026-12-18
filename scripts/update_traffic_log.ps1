@@ -7,13 +7,28 @@
   Never prints or stores raw token values.
 #>
 param(
-    [string]$Note = "Weekly automated snapshot"
+    [string]$Note = "Weekly automated snapshot",
+    # Collect and print the row without appending it to the log.
+    [switch]$DryRun
 )
 
 $ErrorActionPreference = "Stop"
 $tok = $env:GITHUB_TOKEN
 if (-not $tok) {
-    $credOut = "protocol=https`nhost=github.com`n`n" | git credential fill 2>$null
+    # When the console input encoding is UTF-8 with a preamble (system code page 65001),
+    # Windows PowerShell 5.1 prefixes piped stdin with a BOM, and git rejects the first
+    # line ("missing protocol field"). Pipe without a BOM, then restore the encodings.
+    $noBom = New-Object System.Text.UTF8Encoding $false
+    $prevOutputEncoding = $OutputEncoding
+    $prevInputEncoding = $null
+    try { $prevInputEncoding = [Console]::InputEncoding; [Console]::InputEncoding = $noBom } catch { }
+    try {
+        $OutputEncoding = $noBom
+        $credOut = "protocol=https`nhost=github.com`n`n" | git credential fill 2>$null
+    } finally {
+        $OutputEncoding = $prevOutputEncoding
+        if ($prevInputEncoding) { try { [Console]::InputEncoding = $prevInputEncoding } catch { } }
+    }
     $pwLine = $credOut | Where-Object { $_ -like "password=*" }
     if ($pwLine) { $tok = $pwLine.Substring(9) }
 }
@@ -51,6 +66,11 @@ $refSummary = if ($allRefs.Count -eq 0) {
 
 $today = (Get-Date).ToString("yyyy-MM-dd")
 $row = "| **$today** | $($stats['realtime-3d-twin']) | $($stats['spatial-openapi-sdk']) | $($stats['sql-tuning-lab']) | $($stats['spatial-data-qa']) | $($stats['duduri97']) | $($stats['duduri97.github.io']) | **$totalUniq** | $refSummary | $Note |"
+
+if ($DryRun) {
+    Write-Output $row
+    return
+}
 
 $logPath = Join-Path $PSScriptRoot "..\metrics\WEEKLY_TRAFFIC_LOG.md"
 Add-Content -Path $logPath -Value $row -Encoding UTF8

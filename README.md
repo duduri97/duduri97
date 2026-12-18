@@ -2,8 +2,7 @@
 
 공간정보 API와 운영 기능을 개발합니다. 현업에서 Oracle 실행 계획을 분석하고 조회 구조와 인덱스를 조정해 **전자고지 발송 이력 조회를 18.6초에서 0.02초로** 줄였습니다.
 
-> **English Overview**: Geospatial & Java 21 / Spring Boot Backend Engineer building high-throughput OGC/MVT spatial gateways (`11,182 TPS`, `-96.5%` bandwidth), PostgreSQL 16 concurrency & tuning labs (`18.6s → 0.02s`), and browser-native 2D/3D WebGL digital twins (`10,000` nodes in 1 draw call).  
-> **🇺🇸 Zero-Upload English Browser Tools**: [Korean CRS Converter (`EPSG:5179/5186`)](https://duduri97.github.io/en/tools/crs-converter/?from=github) · [WKT ↔ GeoJSON Map Editor](https://duduri97.github.io/en/tools/wkt-geojson/?from=github) · [PostgreSQL `EXPLAIN ANALYZE` Visualizer](https://duduri97.github.io/en/tools/explain-analyzer/?from=github) · [HikariCP × PgBouncer Calculator](https://duduri97.github.io/en/tools/hikaricp-calculator/?from=github)
+**연락** · [LinkedIn](https://www.linkedin.com/in/%EA%B8%B0%EB%82%A8-%EA%B9%80-382b7236b/) · [기술 블로그](https://dudurian.tistory.com/) · [포트폴리오 허브](https://duduri97.github.io/?from=github)
 
 ## 실무에서 해결한 문제 (공공 공간정보 플랫폼 · 2026)
 
@@ -16,6 +15,9 @@
 | **SW 개발보안 49개 항목 정적분석** | 담당 2개 모듈에서 363건 지적(null 역참조, 정수 오버플로, 빈 catch, 오류 상세 노출 등) | 350건 코드 조치, 13건 근거 소명. 도구가 못 잡은 설계 약점(첨부파일 소유자 검사, 보호 없는 샘플 API 삭제, 비밀번호 변경 15분 5회 초과 시 `429`)도 추가 조치 | 모듈별 조치·소명표 작성 |
 | **로그인·권한 API의 DB 연결 대기 초과** | Prometheus에서 하루 최대 140건. 로그인·메뉴·권한 내부 API가 몰리는 한 서비스에서만 발생해 다른 서비스의 사용자 조회 실패로 번짐 | HikariCP 풀 5→10. 서비스별 풀 합계를 PgBouncer·DB 연결 한도와 함께 산정 | 서비스별 지표로 발생 지점을 한 서비스로 특정 |
 | **OpenAPI 키 평문 저장** | 발급 키를 평문으로 저장 | `AES-256-GCM` 암호화 저장, 기존 평문 키 이관, 비밀값 상수시간 비교, 키 재발급·만료 차단·목록 마스킹 | 단위·통합 시험 124건 통과 |
+
+> **English Overview**: Geospatial & Java 21 / Spring Boot Backend Engineer building high-throughput OGC/MVT spatial gateways (`11,182 TPS`, `-96.5%` bandwidth), PostgreSQL 16 concurrency & tuning labs (`18.6s → 0.02s`), and browser-native 2D/3D WebGL digital twins (`10,000` nodes in 1 draw call).  
+> **🇺🇸 Zero-Upload English Browser Tools**: [Korean CRS Converter (`EPSG:5179/5186`)](https://duduri97.github.io/en/tools/crs-converter/?from=github) · [WKT ↔ GeoJSON Map Editor](https://duduri97.github.io/en/tools/wkt-geojson/?from=github) · [PostgreSQL `EXPLAIN ANALYZE` Visualizer](https://duduri97.github.io/en/tools/explain-analyzer/?from=github) · [HikariCP × PgBouncer Calculator](https://duduri97.github.io/en/tools/hikaricp-calculator/?from=github)
 
 ## 대표 데모 & 무료 도구 허브
 
