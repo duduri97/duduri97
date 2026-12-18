@@ -5,6 +5,18 @@
 > **English Overview**: Geospatial & Java 21 / Spring Boot Backend Engineer building high-throughput OGC/MVT spatial gateways (`11,182 TPS`, `-96.5%` bandwidth), PostgreSQL 16 concurrency & tuning labs (`18.6s → 0.02s`), and browser-native 2D/3D WebGL digital twins (`10,000` nodes in 1 draw call).  
 > **🇺🇸 Zero-Upload English Browser Tools**: [Korean CRS Converter (`EPSG:5179/5186`)](https://duduri97.github.io/en/tools/crs-converter/?from=github) · [WKT ↔ GeoJSON Map Editor](https://duduri97.github.io/en/tools/wkt-geojson/?from=github) · [PostgreSQL `EXPLAIN ANALYZE` Visualizer](https://duduri97.github.io/en/tools/explain-analyzer/?from=github) · [HikariCP × PgBouncer Calculator](https://duduri97.github.io/en/tools/hikaricp-calculator/?from=github)
 
+## 실무에서 해결한 문제 (공공 공간정보 플랫폼 · 2026)
+
+> 회사·발주처·내부 주소는 빼고, 직접 겪은 문제와 확인 결과만 적었습니다.
+
+| 문제 | 원인 | 조치 | 확인 |
+| --- | --- | --- | --- |
+| **3D 영상 지도 검은 화면 (502)** | 외부 타일 서버는 조건부 요청에도 늘 `200`과 본문을 돌려준다. 게이트웨이(Spring Cloud Gateway MVC)가 `304`를 만들 때 본문 전달 단계를 건너뛰면서 연결을 반납하지 않아 `CLOSE_WAIT`가 쌓이고 연결 풀 32개가 고갈됨 | 해당 경로에서 `Last-Modified`·`ETag` 응답 헤더를 지워 본문을 끝까지 전달하고 연결을 반납 | 조건부 요청 32번 만에 502 재현 → 수정 후 40번 모두 `200`, 연결 1개 재사용, `CLOSE_WAIT 0` |
+| **행정포털 SSO 로그인 뒤 404** | 운영 포털이 복귀 경로 값에 경로가 아닌 `"1"`을 보냄 | 경로 형식일 때만 따르고 나머지는 기본 화면으로 보냄. 이용 동의 뒤 복귀 주소도 같이 정리 | 해당 사례 단위 시험 추가. GPKI 기반 행정포털 SSO·모바일 공무원증 QR 로그인 운영 연동 |
+| **SW 개발보안 49개 항목 정적분석** | 담당 2개 모듈에서 363건 지적(null 역참조, 정수 오버플로, 빈 catch, 오류 상세 노출 등) | 350건 코드 조치, 13건 근거 소명. 도구가 못 잡은 설계 약점(첨부파일 소유자 검사, 보호 없는 샘플 API 삭제, 비밀번호 변경 15분 5회 초과 시 `429`)도 추가 조치 | 모듈별 조치·소명표 작성 |
+| **로그인·권한 API의 DB 연결 대기 초과** | Prometheus에서 하루 최대 140건. 로그인·메뉴·권한 내부 API가 몰리는 한 서비스에서만 발생해 다른 서비스의 사용자 조회 실패로 번짐 | HikariCP 풀 5→10. 서비스별 풀 합계를 PgBouncer·DB 연결 한도와 함께 산정 | 서비스별 지표로 발생 지점을 한 서비스로 특정 |
+| **OpenAPI 키 평문 저장** | 발급 키를 평문으로 저장 | `AES-256-GCM` 암호화 저장, 기존 평문 키 이관, 비밀값 상수시간 비교, 키 재발급·만료 차단·목록 마스킹 | 단위·통합 시험 124건 통과 |
+
 ## 대표 데모 & 무료 도구 허브
 
 - **[GIS · 백엔드 무료 브라우저 도구 허브](https://duduri97.github.io/)** · 설치·서버 전송 없이 바로 쓰는 전용 도구 6종 ([좌표계 변환기](https://duduri97.github.io/tools/crs-converter/?from=github) · [WKT↔GeoJSON](https://duduri97.github.io/tools/wkt-geojson/?from=github) · [EXPLAIN 진단기](https://duduri97.github.io/tools/explain-analyzer/?from=github) · [HikariCP 풀 계산기](https://duduri97.github.io/tools/hikaricp-calculator/?from=github) · [GeoJSON 100점 QA](https://duduri97.github.io/tools/geojson-qa/?from=github) · [AES-256-GCM](https://duduri97.github.io/tools/crypto-blind-index/?from=github))
