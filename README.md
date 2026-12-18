@@ -4,6 +4,12 @@ Java·Spring·PostgreSQL로 API를 만들고, 브라우저에서 2D·3D 지도�
 
 [🏠 포트폴리오](https://duduri97.github.io/?from=github) · [✍️ 블로그](https://dudurian.tistory.com/) · [💼 LinkedIn](https://www.linkedin.com/in/%EA%B8%B0%EB%82%A8-%EA%B9%80-382b7236b/)
 
+## 🌏 걸어서 둘러보기 `NEW`
+
+[![포트폴리오 월드: 캐릭터를 골라 섬과 한옥 마을을 누비며 프로젝트 5곳 둘러보기](./assets/cards/world.webp)](https://duduri97.github.io/world/?from=github)
+
+**[▶ 포트폴리오 월드 들어가기](https://duduri97.github.io/world/?from=github)** — 캐릭터를 골라 섬과 한옥 마을을 누비며 프로젝트 5곳을 둘러봐요. 스쿠터 · 엽전 30개 · 미니 미션 3개 ([소스](https://github.com/duduri97/duduri97.github.io/tree/main/world-src))
+
 ## 🗺️ 만든 것
 
 | [![2D·3D 지도 뷰어](./assets/cards/map-viewer.webp)](https://duduri97.github.io/spatial-map-viewer/?from=github) | [![3D 디지털 트윈](./assets/cards/twin.webp)](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=subsurface) | [![공간데이터 QA](./assets/cards/qa.webp)](https://duduri97.github.io/spatial-data-qa/?from=github) |
