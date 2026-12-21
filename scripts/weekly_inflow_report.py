@@ -227,10 +227,11 @@ def render_world(cf):
         f"| 들어가기를 누름 | {site.get('first_action', 0):.0f} | {pct(site.get('first_action', 0), opens)} |",
         f"| 첫 1분 안내 완료 | {total('world_guide_completed'):.0f} | {pct(total('world_guide_completed'), opens)} |",
         "",
-        "| 건물 | 카드 열림 | 데모·저장소로 이동 |", "| --- | ---: | ---: |",
+        "| 건물 | 카드 열림 | 체험 시작 | 체험 완료 | 데모·저장소로 이동 |", "| --- | ---: | ---: | ---: | ---: |",
     ]
     cards, links = w.get("world_card_opened", {}), w.get("world_project_opened", {})
-    lines += [f"| {WORLD_NAMES.get(k, k)} | {n:.0f} | {links.get(k, 0):.0f} |" for k, n in cards.items()] or ["| 기록 없음 | 0 | 0 |"]
+    tried, solved = w.get("world_try_started", {}), w.get("world_try_completed", {})
+    lines += [f"| {WORLD_NAMES.get(k, k)} | {n:.0f} | {tried.get(k, 0):.0f} | {solved.get(k, 0):.0f} | {links.get(k, 0):.0f} |" for k, n in cards.items()] or ["| 기록 없음 | 0 | 0 | 0 | 0 |"]
     started, finished = w.get("world_story_started", {}), w.get("world_story_completed", {})
     lines += ["", "| 이야기 | 시작 | 완료 |", "| --- | ---: | ---: |"]
     lines += [f"| {WORLD_NAMES.get(k, k)} | {n:.0f} | {finished.get(k, 0):.0f} |" for k, n in started.items()] or ["| 기록 없음 | 0 | 0 |"]
