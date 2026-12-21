@@ -50,6 +50,12 @@ OWNER_PATH = re.compile(
 )
 EXTERNAL_HOSTS = {"github.com", "github.io", "duduri97.github.io"}
 JOB_SOURCES = {"remember", "wanted", "linkedin", "jumpit", "jobkorea", "saramin", "jobplanet", "rallit"}
+WORLD_NAMES = {
+    "twin": "관제센터(3D 트윈)", "qa": "검수소(공간데이터 QA)", "api": "타일 공장(OpenAPI)", "sql": "도서관(SQL 튜닝)", "map": "전망대(지도 뷰어)",
+    "creation": "처음 이레", "noah": "노아의 방주", "sea": "홍해를 건너다", "cana": "가나의 혼인잔치", "bread": "오병이어",
+    "samaritan": "선한 사마리아인", "sheep": "잃은 양 한 마리", "home": "돌아온 아들",
+    "zacchaeus": "삭개오", "water": "물 위를 걷다", "jonah": "요나와 큰 물고기",
+}
 INTERNAL_SOURCES = {"portfolio", "world"}
 TARGETS = {"external_share": 0.30, "active_sec_per_open": 90, "first_action_rate": 0.40}
 
@@ -152,14 +158,14 @@ def cf_account_id():
 
 def cf_query(account, token, since, until):
     sql = f"""
-SELECT blob1 AS site, blob2 AS event, blob3 AS source, blob5 AS entry,
+SELECT blob1 AS site, blob2 AS event, blob3 AS source, blob5 AS entry, blob6 AS scenario,
        SUM(_sample_interval * double1) AS records,
        SUM(_sample_interval * double2) AS active_seconds
 FROM {CF_DATASET}
 WHERE blob4 = 'production'
   AND timestamp >= toDateTime('{since:%Y-%m-%d %H:%M:%S}')
   AND timestamp < toDateTime('{until:%Y-%m-%d %H:%M:%S}')
-GROUP BY site, event, source, entry
+GROUP BY site, event, source, entry, scenario
 FORMAT JSON
 """
     url = f"https://api.cloudflare.com/client/v4/accounts/{account}/analytics_engine/sql"
@@ -174,6 +180,7 @@ def summarize_cf(rows):
     over30 = Counter()
     by_source = Counter()
     by_page = Counter()
+    world = defaultdict(Counter)
     for r in rows:
         site, event, source, entry = r["site"], r["event"], r["source"], r["entry"]
         n = float(r["records"])
@@ -188,6 +195,8 @@ def summarize_cf(rows):
             active[site] += float(r["active_seconds"])
         elif event == "active_30s":
             over30[site] += n
+        elif site == "world" and event.startswith("world_"):
+            world[event][r.get("scenario", "")] += n
     total_open = sum(opens.values())
     return {
         "opens": total_open,
@@ -200,7 +209,32 @@ def summarize_cf(rows):
         },
         "by_source": dict(by_source.most_common()),
         "by_page": dict(by_page.most_common()),
+        "world": {event: dict(items.most_common()) for event, items in world.items()},
     }
+
+
+def render_world(cf):
+    """How far people got in the world. Empty until its first events arrive."""
+    w, site = cf["world"], cf["by_site"].get("world", {})
+    if not w and not site:
+        return []
+    opens = site.get("opens", 0)
+    total = lambda event: sum(w.get(event, {}).values())
+    lines = [
+        "", "### 월드: 어디까지 했나", "",
+        "| 단계 | 횟수 | 열림 대비 |", "| --- | ---: | ---: |",
+        f"| 열림 | {opens:.0f} | |",
+        f"| 들어가기를 누름 | {site.get('first_action', 0):.0f} | {pct(site.get('first_action', 0), opens)} |",
+        f"| 첫 1분 안내 완료 | {total('world_guide_completed'):.0f} | {pct(total('world_guide_completed'), opens)} |",
+        "",
+        "| 건물 | 카드 열림 | 데모·저장소로 이동 |", "| --- | ---: | ---: |",
+    ]
+    cards, links = w.get("world_card_opened", {}), w.get("world_project_opened", {})
+    lines += [f"| {WORLD_NAMES.get(k, k)} | {n:.0f} | {links.get(k, 0):.0f} |" for k, n in cards.items()] or ["| 기록 없음 | 0 | 0 |"]
+    started, finished = w.get("world_story_started", {}), w.get("world_story_completed", {})
+    lines += ["", "| 이야기 | 시작 | 완료 |", "| --- | ---: | ---: |"]
+    lines += [f"| {WORLD_NAMES.get(k, k)} | {n:.0f} | {finished.get(k, 0):.0f} |" for k, n in started.items()] or ["| 기록 없음 | 0 | 0 |"]
+    return lines + ["", "- 페이지를 한 번 연 동안 같은 건물·이야기는 한 번만 센다."]
 
 
 def pct(n, d):
@@ -311,6 +345,7 @@ def render(report):
         lines += ["", "### 실제 본 페이지", "", "| 페이지 | 열림 |", "| --- | ---: |"]
         for page, n in list(w["by_page"].items())[:10]:
             lines.append(f"| {page} | {n:.0f} |")
+        lines += render_world(w)
         lines.append("")
 
     lines += ["## 3. 해석과 이번 주 개선안", "", "(예약 작업이 위 수치를 보고 채운다)", ""]
