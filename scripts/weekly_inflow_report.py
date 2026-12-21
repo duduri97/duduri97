@@ -50,6 +50,7 @@ OWNER_PATH = re.compile(
 )
 EXTERNAL_HOSTS = {"github.com", "github.io", "duduri97.github.io"}
 JOB_SOURCES = {"remember", "wanted", "linkedin", "jumpit", "jobkorea", "saramin", "jobplanet", "rallit"}
+INTERNAL_SOURCES = {"portfolio", "world"}
 TARGETS = {"external_share": 0.30, "active_sec_per_open": 90, "first_action_rate": 0.40}
 
 
@@ -294,9 +295,18 @@ def render(report):
             lines.append(
                 f"| {site} | {s['opens']:.0f} | {pct(s['first_action'], s['opens'])} | {s['active_seconds']:.0f} | {s['active_30s']:.0f} |"
             )
+        if "world" in w["by_site"] and "world" not in p["by_site"]:
+            lines += ["", "- 월드(world)는 지난주까지 홈(portal)에 섞여 잡혔다. portal 증감을 그대로 비교하면 안 된다."]
         lines += ["", "### 유입 경로", "", "| 출처 | 열림 |", "| --- | ---: |"]
         for src, n in w["by_source"].items():
-            mark = " (채용 사이트)" if src in JOB_SOURCES else ""
+            if src in JOB_SOURCES:
+                mark = " (채용 사이트)"
+            elif src == "pdf":
+                mark = " (이력서 PDF)"
+            elif src in INTERNAL_SOURCES:
+                mark = " (내 사이트 안에서 이동)"
+            else:
+                mark = ""
             lines.append(f"| {src}{mark} | {n:.0f} |")
         lines += ["", "### 실제 본 페이지", "", "| 페이지 | 열림 |", "| --- | ---: |"]
         for page, n in list(w["by_page"].items())[:10]:
