@@ -227,6 +227,8 @@ def render_world(cf):
         f"| 열림 | {opens:.0f} | |",
         f"| 들어가기를 누름 | {site.get('first_action', 0):.0f} | {pct(site.get('first_action', 0), opens)} |",
         f"| 첫 1분 안내 완료 | {total('world_guide_completed'):.0f} | {pct(total('world_guide_completed'), opens)} |",
+        f"| 기념사진 저장·공유 | {total('world_photo_saved'):.0f} | {pct(total('world_photo_saved'), opens)} |",
+        f"| 영어로 들어감 | {w.get('world_language_used', {}).get('en', 0):.0f} | {pct(w.get('world_language_used', {}).get('en', 0), opens)} |",
         "",
         "| 건물 | 카드 열림 | 체험 시작 | 체험 완료 | 데모·저장소로 이동 |", "| --- | ---: | ---: | ---: | ---: |",
     ]
