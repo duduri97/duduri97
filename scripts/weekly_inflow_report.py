@@ -55,7 +55,7 @@ WORLD_NAMES = {
     "creation": "처음 이레", "noah": "노아의 방주", "sea": "홍해를 건너다", "cana": "가나의 혼인잔치", "bread": "오병이어",
     "samaritan": "선한 사마리아인", "sheep": "잃은 양 한 마리", "home": "돌아온 아들",
     "zacchaeus": "삭개오", "water": "물 위를 걷다", "jonah": "요나와 큰 물고기",
-    "sower": "씨 뿌리는 사람", "babel": "바벨탑", "joseph": "요셉의 창고",
+    "sower": "씨 뿌리는 사람", "babel": "바벨탑", "joseph": "요셉의 창고", "star": "별을 따라서",
 }
 INTERNAL_SOURCES = {"portfolio", "world"}
 TARGETS = {"external_share": 0.30, "active_sec_per_open": 90, "first_action_rate": 0.40}
