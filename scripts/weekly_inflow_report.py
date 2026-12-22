@@ -56,8 +56,10 @@ WORLD_NAMES = {
     "samaritan": "선한 사마리아인", "sheep": "잃은 양 한 마리", "home": "돌아온 아들",
     "zacchaeus": "삭개오", "water": "물 위를 걷다", "jonah": "요나와 큰 물고기",
     "sower": "씨 뿌리는 사람", "babel": "바벨탑", "joseph": "요셉의 창고", "star": "별을 따라서",
-    "elijah": "엘리야와 작은 소리", "nehemiah": "느헤미야의 성벽", "david": "다윗의 수금", "atlas": "빈 지도를 채워라(프로젝트)",
+    "elijah": "엘리야와 작은 소리", "nehemiah": "느헤미야의 성벽", "david": "다윗의 수금", "atlas": "빈 지도를 채워라(프로젝트)", "outage": "불 꺼진 밤(프로젝트)",
 }
+# The five steps of "불 꺼진 밤", in the order they are played.
+OUTAGE_STEPS = {"rewind": "1 되감기(관제센터)", "stale": "2 화덕 없이(타일 공장)", "resume": "3 이어받기(전망대)", "halt": "4 명령 멈추기(검수소)", "split": "5 기록 나누기(도서관)"}
 INTERNAL_SOURCES = {"portfolio", "world"}
 TARGETS = {"external_share": 0.30, "active_sec_per_open": 90, "first_action_rate": 0.40}
 
@@ -239,6 +241,9 @@ def render_world(cf):
     started, finished = w.get("world_story_started", {}), w.get("world_story_completed", {})
     lines += ["", "| 이야기 | 시작 | 완료 |", "| --- | ---: | ---: |"]
     lines += [f"| {WORLD_NAMES.get(k, k)} | {n:.0f} | {finished.get(k, 0):.0f} |" for k, n in started.items()] or ["| 기록 없음 | 0 | 0 |"]
+    if any(k in tried for k in OUTAGE_STEPS):
+        lines += ["", "| 불 꺼진 밤: 어디서 멈추나 | 시작 | 완료 |", "| --- | ---: | ---: |"]
+        lines += [f"| {name} | {tried.get(k, 0):.0f} | {solved.get(k, 0):.0f} |" for k, name in OUTAGE_STEPS.items()]
     return lines + ["", "- 페이지를 한 번 연 동안 같은 건물·이야기는 한 번만 센다."]
 
 
