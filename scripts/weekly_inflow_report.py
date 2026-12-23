@@ -56,7 +56,8 @@ WORLD_NAMES = {
     "samaritan": "선한 사마리아인", "sheep": "잃은 양 한 마리", "home": "돌아온 아들",
     "zacchaeus": "삭개오", "water": "물 위를 걷다", "jonah": "요나와 큰 물고기",
     "sower": "씨 뿌리는 사람", "babel": "바벨탑", "joseph": "요셉의 창고", "star": "별을 따라서",
-    "elijah": "엘리야와 작은 소리", "nehemiah": "느헤미야의 성벽", "david": "다윗의 수금", "atlas": "빈 지도를 채워라(프로젝트)", "outage": "불 꺼진 밤(프로젝트)",
+    "elijah": "엘리야와 작은 소리", "nehemiah": "느헤미야의 성벽", "david": "다윗의 수금",
+    "emmaus": "엠마오 가는 길", "shore": "물가의 아침", "ruth": "룻의 이삭", "atlas": "빈 지도를 채워라(프로젝트)", "outage": "불 꺼진 밤(프로젝트)",
 }
 # The five steps of "불 꺼진 밤", in the order they are played.
 OUTAGE_STEPS = {"rewind": "1 되감기(관제센터)", "stale": "2 화덕 없이(타일 공장)", "resume": "3 이어받기(전망대)", "halt": "4 명령 멈추기(검수소)", "split": "5 기록 나누기(도서관)"}
