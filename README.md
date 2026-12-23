@@ -8,13 +8,13 @@ Java·Spring·PostgreSQL로 API를 만들고, 공간데이터를 검수해 2D·3
 
 **백엔드**
 
-- 실행계획을 보고 쿼리와 인덱스를 바꿔 느린 이력 조회를 **18.6초 → 0.02초**로 ([과정](https://dudurian.tistory.com/183))
-- 먼저 저장한 값이 늦은 저장에 덮이던 문제를, 처음 읽은 값을 수정 조건에 넣어 막음 ([과정](https://dudurian.tistory.com/186))
+- 실행계획을 보고 쿼리와 인덱스를 바꿔 느린 이력 조회를 **18.6초 → 0.02초**로 ([과정](https://dudurian.tistory.com/183) · [예제 코드](https://github.com/duduri97/blog-examples/tree/main/183-slow-history-query))
+- 먼저 저장한 값이 늦은 저장에 덮이던 문제를, 처음 읽은 값을 수정 조건에 넣어 막음 ([과정](https://dudurian.tistory.com/186) · [예제 코드](https://github.com/duduri97/blog-examples/tree/main/186-lost-update))
 - 보안 점검 지적 **363건** 중 350건을 고치고 13건은 근거를 남김
 
 **공간정보**
 
-- 3D 지도가 까맣게 되던(502) 원인을 게이트웨이 연결 고갈에서 찾아 해결 ([과정](https://dudurian.tistory.com/205) · [재현 코드](https://github.com/duduri97/gateway-304-leak))
+- 3D 지도가 까맣게 되던(502) 원인을 게이트웨이 연결 고갈에서 찾아 해결 ([과정](https://dudurian.tistory.com/205) · [예제 코드](https://github.com/duduri97/blog-examples/tree/main/205-gateway-304-leak))
 - CesiumJS로 땅의 높낮이를 반영한 거리·면적 재기와 가시권 분석을 만듦
 - SHP의 도형과 속성을 검증해 DB로 옮기고, 위성영상 타일을 서비스 중단 없이 발행
 
