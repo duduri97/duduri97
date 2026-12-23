@@ -26,6 +26,8 @@ Java·Spring·PostgreSQL로 API를 만들고, 공간데이터를 검수해 2D·3
 | [![2D·3D 지도 뷰어](./assets/cards/map-viewer.webp)](https://duduri97.github.io/spatial-map-viewer/?from=github) | [![3D 디지털 트윈](./assets/cards/twin.webp)](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=subsurface) | [![포트폴리오 월드](./assets/cards/world.webp)](https://duduri97.github.io/world/?from=github) |
 | **[2D·3D 지도 뷰어](https://github.com/duduri97/spatial-map-viewer)**<br>가상 섬 도시를 2D 지도와 3D 지형·건물로 | **[3D 디지털 트윈](https://github.com/duduri97/realtime-3d-twin)**<br>설비 1만 대, 땅속 관로 단면 | **[포트폴리오 월드](https://github.com/duduri97/duduri97.github.io/tree/main/world-src)**<br>섬을 걸으며 프로젝트 둘러보기 |
 
+- **[실내 대피 경로](https://github.com/duduri97/indoor-evacuation-router)** — 불이 난 곳을 피해 건물 모든 지점의 나가는 길과 유도등 방향을 다시 계산 ([데모](https://duduri97.github.io/indoor-evacuation-router/?from=github))
+
 ## ✍️ 읽어 볼 글
 
 - [지도가 까맣게 되던 502, 게이트웨이 연결 누수 찾기](https://dudurian.tistory.com/205)
