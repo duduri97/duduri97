@@ -20,9 +20,9 @@ Java·Spring·PostgreSQL로 API를 만들고, 공간데이터를 검수해 2D·3
 
 ## 🗺️ 만든 것
 
-| [![공간 OpenAPI: 동시에 온 같은 요청 24번을 한 번만 그리기](./assets/cards/openapi.webp)](https://github.com/duduri97/spatial-openapi-sdk) | [![공간데이터 QA](./assets/cards/qa.webp)](https://duduri97.github.io/spatial-data-qa/?from=github) | [![SQL 튜닝 실험실: 읽은 버퍼 281에서 23으로](./assets/cards/sql.webp)](https://github.com/duduri97/sql-tuning-lab) |
+| [![공간 OpenAPI: 점 100만 건의 넓은 화면 타일을 515ms에서 2.7ms로](./assets/cards/openapi.webp)](https://github.com/duduri97/spatial-openapi-sdk) | [![공간데이터 QA](./assets/cards/qa.webp)](https://duduri97.github.io/spatial-data-qa/?from=github) | [![SQL 튜닝 실험실: 읽은 버퍼 281에서 23으로](./assets/cards/sql.webp)](https://github.com/duduri97/sql-tuning-lab) |
 | :-- | :-- | :-- |
-| **[공간 OpenAPI](https://github.com/duduri97/spatial-openapi-sdk)**<br>공간분석과 지도 타일을 내주는 API | **[공간데이터 QA](https://github.com/duduri97/spatial-data-qa)**<br>꼬인 도형을 PostGIS로 찾아 고치고 배포 | **[SQL 튜닝 실험실](https://github.com/duduri97/sql-tuning-lab)**<br>실행계획으로 느린 조회 줄이기 |
+| **[공간 OpenAPI](https://github.com/duduri97/spatial-openapi-sdk)**<br>PostGIS로 지도 타일을 내주는 API | **[공간데이터 QA](https://github.com/duduri97/spatial-data-qa)**<br>꼬인 도형을 PostGIS로 찾아 고치고 배포 | **[SQL 튜닝 실험실](https://github.com/duduri97/sql-tuning-lab)**<br>실행계획으로 느린 조회 줄이기 |
 | [![2D·3D 지도 뷰어](./assets/cards/map-viewer.webp)](https://duduri97.github.io/spatial-map-viewer/?from=github) | [![3D 디지털 트윈](./assets/cards/twin.webp)](https://duduri97.github.io/realtime-3d-twin/?from=github#preset=subsurface) | [![포트폴리오 월드](./assets/cards/world.webp)](https://duduri97.github.io/world/?from=github) |
 | **[2D·3D 지도 뷰어](https://github.com/duduri97/spatial-map-viewer)**<br>가상 섬 도시를 2D 지도와 3D 지형·건물로 | **[3D 디지털 트윈](https://github.com/duduri97/realtime-3d-twin)**<br>설비 1만 대, 땅속 관로 단면 | **[포트폴리오 월드](https://github.com/duduri97/duduri97.github.io/tree/main/world-src)**<br>섬을 걸으며 프로젝트 둘러보기 |
 
